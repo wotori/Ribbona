@@ -3,7 +3,10 @@ import { Provenance } from './features/import-higgsfield/Library'
 import { Canvas } from './features/canvas/Canvas'
 import { Studio } from './studio/Studio'
 import { Export } from './export/Export'
-import { Annotations } from './annotations/Annotations'
+import { Icon } from './Icon'
+import { Layout } from './ribbons/Layout'
+import { KeyGuide } from './shortcuts/KeyGuide'
+import { Annotations, Filters } from './annotations/Annotations'
 import { defaults, type Options } from './bridge/client'
 import { Selections } from './selections/Selections'
 import { Inputs } from './import/Inputs'
@@ -23,7 +26,15 @@ import {
 	type Edit,
 } from './bridge/client'
 
-export function Workspace({ initial, api }: { initial: View; api: Client }) {
+export function Workspace({
+	initial,
+	api,
+	close,
+}: {
+	initial: View
+	api: Client
+	close: () => void
+}) {
 	const [view, setView] = useState(initial)
 	const [panel, show] = useState<'studio' | 'canvas' | null>(null)
 	const Panel = panel === 'canvas' ? Canvas : Studio
@@ -88,7 +99,10 @@ export function Workspace({ initial, api }: { initial: View; api: Client }) {
 		send({ op: 'edit', revision: view.revision, id: crypto.randomUUID(), edit })
 	const focus = (item: string | null, selection = view.selection) =>
 		send({ op: 'focus', revision: view.revision, item }, selection)
-	const [zoom, setZoom] = useState(214)
+	const [zoom, setZoom] = useState(100)
+	const [expanded, setExpanded] = useState(false)
+	const [quiet, setQuiet] = useState(false)
+	const [help, setHelp] = useState(false)
 	const [origin, setOrigin] = useState<string | null>(null)
 	const board = view.board ?? localBoard(view)
 	const cards = new Map(view.cards.map((c) => [c.id, c]))
@@ -106,9 +120,36 @@ export function Workspace({ initial, api }: { initial: View; api: Client }) {
 		setOrigin(null)
 	}
 	useKeys((event) => {
-		if (!view.selection) return false
 		const code = event.code || event.key
 		const mod = event.metaKey || event.ctrlKey
+		if (
+			!mod &&
+			(event.key === '?' ||
+				code === 'KeyT' ||
+				code === 'KeyF' ||
+				(code === 'Escape' && quiet))
+		) {
+			if (event.repeat) return true
+			if (event.key === '?') setHelp(true)
+			else if (code === 'KeyT') {
+				setExpanded(quiet || !expanded)
+				setQuiet(false)
+			} else if (quiet || selected) setQuiet(!quiet)
+			return true
+		}
+		if (!mod && ['-', '+', '=', '0'].includes(event.key)) {
+			setZoom((z) =>
+				event.key === '0'
+					? 100
+					: Math.max(60, Math.min(180, z + (event.key === '-' ? -10 : 10))),
+			)
+			return true
+		}
+		if (code === 'Escape' && expanded && !isolated && !origin) {
+			setExpanded(false)
+			return true
+		}
+		if (!view.selection) return false
 		const undo = mod
 			? code === 'KeyZ' || code === 'KeyY'
 			: code === 'KeyU' || /^[uUуУ]$/.test(code)
@@ -152,74 +193,175 @@ export function Workspace({ initial, api }: { initial: View; api: Client }) {
 		if (target) void focus(target)
 		return true
 	})
+	const lanes = [...board.lanes]
+		.reverse()
+		.filter((row) => !isolated || !selected || row.ribbon === selected.ribbon)
+	const format =
+		view.example === 'posters'
+			? 'poster'
+			: view.cards.some((c) => c.text)
+				? 'transcript'
+				: 'photo'
+	const filtered = view.options?.tag || view.options?.presentation
+	const details = expanded || !view.count
 	return (
-		<main className="workspace">
-			<div className="title">
-				<h1>{view.title}</h1>
+		<main className={quiet ? 'workspace quiet' : 'workspace'}>
+			<div className="bar">
+				<div className="path">
+					<button onClick={close}>← К проектам</button>
+					<h1 title={view.title}>{view.title}</h1>
+				</div>
 				<Selections view={view} send={send} pending={pending} />
-			</div>
-			{!view.example && (
-				<Inputs key={view.session} view={view} refresh={() => send({ op: 'state' })} />
-			)}
-			<div className="toolbar">
-				<span>
-					{pending
-						? 'Сохранение…'
-						: failed
-							? 'Ошибка записи'
-							: view.example
-								? 'Пример'
-								: 'На диске'}{' '}
-					· Карточек · {view.count}
-				</span>
-				{!view.example && (
-					<Export
-						key={view.session + view.revision}
-						view={view}
-						disabled={pending || !!failed}
-					/>
-				)}
-				{view.selection && !view.example && (
+				<div className="commands">
+					{view.selection && !view.example && (
+						<>
+							<button disabled={pending || !!failed} onClick={() => show('canvas')}>
+								Холст
+							</button>
+							<button disabled={pending || !!failed} onClick={() => show('studio')}>
+								Визуальный проект
+							</button>
+						</>
+					)}
+					{!view.example && (
+						<Export
+							key={view.session + view.revision}
+							view={view}
+							disabled={pending || !!failed}
+						/>
+					)}
+					{view.selection && (
+						<>
+							<button
+								className="icon"
+								aria-label="Отменить"
+								title="Отменить · U"
+								onClick={() => edit({ op: 'undo' })}
+								disabled={pending}
+							>
+								<Icon name="undo" />
+							</button>
+							<button
+								className="icon"
+								aria-label="Повторить"
+								title="Повторить · Shift U"
+								onClick={() => edit({ op: 'redo' })}
+								disabled={pending}
+							>
+								<Icon name="redo" />
+							</button>
+						</>
+					)}
+					{selected && (
+						<button
+							className="icon"
+							aria-label="Одна лента"
+							aria-keyshortcuts="F2"
+							title={isolated ? 'Все ленты · Esc' : 'Одна лента · F2'}
+							aria-pressed={isolated}
+							onClick={() => setIsolated(!isolated)}
+						>
+							<Icon name="single" />
+						</button>
+					)}
 					<button
-						className="primary"
-						disabled={pending || !!failed}
-						onClick={() => show('studio')}
+						className="icon"
+						aria-label="Инструменты"
+						aria-keyshortcuts="T"
+						title="Инструменты · T"
+						aria-expanded={expanded}
+						aria-controls="tools"
+						onClick={() => setExpanded(!expanded)}
 					>
-						Визуальный проект
+						<Icon name="tools" />
 					</button>
-				)}
-				{view.selection && !view.example && (
-					<button disabled={pending || !!failed} onClick={() => show('canvas')}>
-						Холст
+					<button
+						className="icon"
+						aria-label="Клавиши"
+						aria-keyshortcuts="?"
+						title="Клавиши · ?"
+						onClick={() => setHelp(true)}
+					>
+						<Icon name="keys" />
 					</button>
-				)}
-				<label className="zoom">
-					Масштаб{' '}
-					<input
-						type="range"
-						min="150"
-						max="310"
-						value={zoom}
-						onChange={(e) => setZoom(Number(e.target.value))}
-					/>
-				</label>
-				{selected && (
-					<button aria-pressed={isolated} onClick={() => setIsolated(!isolated)}>
-						{isolated ? 'Все ленты · Esc' : 'Одна лента · F2'}
-					</button>
-				)}
-				<button onClick={() => send({ op: 'state' })} disabled={pending}>
-					Обновить
+					{selected && (
+						<button
+							className="icon"
+							aria-label="Только ленты"
+							aria-keyshortcuts="F"
+							title="Только ленты · F"
+							onClick={() => setQuiet(true)}
+						>
+							<Icon name="focus" />
+						</button>
+					)}
+				</div>
+			</div>
+			{quiet && (
+				<button
+					className="restore icon"
+					aria-label="Вернуть панели"
+					title="Вернуть панели · Esc"
+					onClick={() => setQuiet(false)}
+				>
+					<Icon name="exit" />
 				</button>
-				{view.selection && (
+			)}
+			<div id="tools" className="tools">
+				{!view.example && (
+					<Inputs
+						key={view.session}
+						view={view}
+						refresh={() => send({ op: 'state' })}
+						expanded={details && !quiet}
+					/>
+				)}
+				{expanded && !quiet && (
 					<>
-						<button onClick={() => edit({ op: 'undo' })} disabled={pending}>
-							↶ Отменить
+						{view.selection && view.count > 0 && (
+							<Filters
+								key={view.selection}
+								card={selected}
+								lane={lane}
+								pending={pending}
+								options={view.options ?? defaults}
+								apply={(opt) => send({ op: 'state' }, view.selection, 0, opt)}
+								edit={edit}
+							/>
+						)}
+						{!view.example && selected && (
+							<button disabled={pending} onClick={() => relink(selected.id)}>
+								Связать файл…
+							</button>
+						)}
+						<button onClick={() => send({ op: 'state' })} disabled={pending}>
+							Обновить
 						</button>
-						<button onClick={() => edit({ op: 'redo' })} disabled={pending}>
-							↷ Повторить
-						</button>
+						<label className="zoom">
+							Масштаб
+							<input
+								type="range"
+								min="60"
+								max="180"
+								step="10"
+								value={zoom}
+								onChange={(e) => setZoom(Number(e.target.value))}
+							/>
+							<button title="Сбросить масштаб · 0" onClick={() => setZoom(100)}>
+								{zoom}%
+							</button>
+						</label>
 					</>
+				)}
+				{!expanded && !quiet && filtered && (
+					<button className="active-filter" onClick={() => setExpanded(true)}>
+						{[
+							view.options?.tag && '#' + view.options.tag,
+							view.options?.presentation && 'Порядок показа',
+						]
+							.filter(Boolean)
+							.join(' · ')}
+					</button>
 				)}
 			</div>
 			{message && (
@@ -228,18 +370,66 @@ export function Workspace({ initial, api }: { initial: View; api: Client }) {
 					{failed && <button onClick={() => send(...failed)}>Повторить действие</button>}
 				</div>
 			)}
-			<div className="tools">
-				{view.selection && view.count > 0 && (
-					<Annotations
-						key={view.selection}
-						card={selected}
-						lane={lane}
-						pending={pending}
-						options={view.options ?? defaults}
-						apply={(opt) => send({ op: 'state' }, view.selection, 0, opt)}
-						edit={edit}
-					/>
+			{!view.example && selected && !quiet && (
+				<Provenance
+					key={selected.id + '/' + view.revision}
+					session={view.session}
+					item={selected.id}
+				/>
+			)}
+			<div className="board">
+				{view.options?.tag && !selected ? (
+					<p className="empty" role="status">
+						Нет карточек с тегом «{view.options.tag}»
+					</p>
+				) : view.count ? (
+					<Layout format={format} lanes={lanes} zoom={zoom} quiet={quiet}>
+						{(size) =>
+							lanes.map((row) => (
+								<Ribbon
+									key={row.ribbon}
+									name={names[ribbons.findIndex((r) => r === row.ribbon)]}
+									view={view}
+									cards={cards}
+									lane={row}
+									size={size}
+									version={version}
+									pending={pending}
+									go={focus}
+								/>
+							))
+						}
+					</Layout>
+				) : (
+					<p className="empty">В проекте пока нет карточек</p>
 				)}
+			</div>
+			<footer>
+				<div className="record">
+					{selected && (
+						<>
+							<span className="filename" title={selected.text ?? selected.title}>
+								{selected.title}
+							</span>
+							<Annotations
+								key={view.selection}
+								card={selected}
+								pending={pending}
+								edit={edit}
+							/>
+						</>
+					)}
+					<div className="save">
+						{pending
+							? 'Сохранение…'
+							: failed
+								? 'Ошибка записи'
+								: view.example
+									? 'Пример'
+									: 'На диске'}{' '}
+						· Карточек · {view.count}
+					</div>
+				</div>
 				{view.selection && selected && (
 					<Context
 						board={board}
@@ -248,55 +438,23 @@ export function Workspace({ initial, api }: { initial: View; api: Client }) {
 						pending={pending}
 					/>
 				)}
-			</div>
-			{!view.example && selected && (
-				<Provenance
-					key={selected.id + '/' + view.revision}
-					session={view.session}
-					item={selected.id}
-				/>
-			)}
-			{view.options?.tag && !selected ? (
-				<p role="status">Нет карточек с тегом «{view.options.tag}»</p>
-			) : view.count ? (
-				[...board.lanes]
-					.reverse()
-					.filter((row) => !isolated || !selected || row.ribbon === selected.ribbon)
-					.map((row) => (
-						<Ribbon
-							key={row.ribbon}
-							name={names[ribbons.findIndex((r) => r === row.ribbon)]}
-							view={view}
-							cards={cards}
-							lane={row}
-							size={zoom}
-							version={version}
-							pending={pending}
-							go={focus}
-						/>
-					))
-			) : (
-				<p className="empty">В проекте пока нет карточек</p>
-			)}
-			{selected && (
-				<footer>
-					<span title={selected.text ?? selected.title}>{selected.title}</span>
-					{!view.example && (
-						<button disabled={pending} onClick={() => relink(selected.id)}>
-							Связать файл…
-						</button>
-					)}
-					{ribbons.map((r, i) => (
-						<button
-							key={r}
-							onClick={() => edit({ op: 'move', item: selected.id, target: r })}
-							disabled={pending || selected.ribbon === r}
-						>
-							{names[i]}
-						</button>
-					))}
-				</footer>
-			)}
+				{selected && (
+					<div className="destinations">
+						{ribbons.map((r, i) => (
+							<button
+								key={r}
+								title={'В ленту «' + names[i] + '»'}
+								onClick={() => edit({ op: 'move', item: selected.id, target: r })}
+								disabled={pending || selected.ribbon === r}
+								aria-current={selected.ribbon === r ? 'true' : undefined}
+							>
+								{names[i]}
+							</button>
+						))}
+					</div>
+				)}
+			</footer>
+			{help && <KeyGuide close={() => setHelp(false)} />}
 			{panel && (
 				<Panel
 					view={view}

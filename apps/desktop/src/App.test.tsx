@@ -45,7 +45,7 @@ it('moves the sixth item and restores it after undo', async () => {
 	const card = () => screen.getByRole('button', { name: /Пауза в очереди/ })
 	const heading = () => card().closest('section')?.querySelector('h2')?.textContent
 	await waitFor(() => expect(heading()).toContain('Финал'))
-	fireEvent.click(screen.getByText(/Отменить/))
+	fireEvent.click(screen.getByRole('button', { name: 'Отменить' }))
 	await waitFor(() => expect(heading()).toContain('Кандидаты'))
 })
 

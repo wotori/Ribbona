@@ -19,7 +19,7 @@ dialog.ig-canvas[open] {
 .ig-canvas button {
 	padding: 7px 11px;
 	font-size: 13px;
-	border-radius: 7px;
+	border-radius: 2px;
 }
 .cv-top,
 .cv-line,
@@ -38,7 +38,7 @@ dialog.ig-canvas[open] {
 .cv-top {
 	flex-wrap: wrap;
 	border-bottom: 1px solid var(--line);
-	padding: 11px 16px;
+	padding: 7px 12px;
 }
 .cv-top strong {
 	margin-right: auto;
@@ -46,7 +46,7 @@ dialog.ig-canvas[open] {
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
-	font-size: 15px;
+	font-size: 13px;
 }
 .cv-top strong span,
 .cv-status,
@@ -166,7 +166,7 @@ dialog.ig-canvas[open] {
 .cv-shelf .cv-add {
 	font-size: 12px;
 	padding: 9px 2px;
-	background: #ed956f;
+	background: #e6e6e4;
 	border: 0;
 	color: #231914;
 	font-weight: 650;
@@ -174,9 +174,9 @@ dialog.ig-canvas[open] {
 .cv-shelf .cv-current {
 	white-space: nowrap;
 	text-overflow: ellipsis;
-	color: #ffc49c;
-	background: #332721;
-	border-color: #6b4531;
+	color: #e6e6e4;
+	background: #242526;
+	border-color: #555759;
 }
 .cv-stage {
 	position: relative;
@@ -201,7 +201,7 @@ dialog.ig-canvas[open] {
 	padding: 5px;
 	background: #24252bf7;
 	border: 1px solid #44454a;
-	border-radius: 11px;
+	border-radius: 3px;
 	box-shadow: 0 6px 24px #0004;
 }
 .cv-show {

@@ -86,6 +86,7 @@ test('the footer never covers the current card after toolbar reflow', async ({ p
 	await page.getByText('Город на плёнке').click()
 	const card = page.locator('.card[aria-pressed=true]')
 	await page.setViewportSize({ width: 760, height: 560 })
+	await page.getByRole('button', { name: 'Инструменты' }).click()
 	await page.getByRole('button', { name: 'Порядок показа' }).click()
 	await expect
 		.poll(() =>

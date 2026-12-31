@@ -1,6 +1,10 @@
 import { useState } from 'react'
+import { Icon } from '../Icon'
 import { Dialog } from '../Dialog'
 import type { Action, View } from '../bridge/client'
+function reveal(tab: HTMLButtonElement | null) {
+	tab?.scrollIntoView?.({ inline: 'nearest', block: 'nearest' })
+}
 export function Selections({
 	view,
 	send,
@@ -16,35 +20,45 @@ export function Selections({
 	const revision = view.revision
 	const close = () => setMode(null)
 	return (
-		<div className="actions">
-			{view.selections.map((s) => (
-				<button
-					key={s.id}
-					aria-pressed={view.selection === s.id}
-					disabled={pending}
-					onClick={() => send({ op: 'focus', revision, item: null }, s.id)}
-				>
-					{s.name}
-				</button>
-			))}
+		<div className="selections">
+			<div className="tabs">
+				{view.selections.map((s) => (
+					<button
+						key={s.id}
+						aria-pressed={view.selection === s.id}
+						title={s.name}
+						ref={view.selection === s.id ? reveal : undefined}
+						disabled={pending}
+						onClick={() => send({ op: 'focus', revision, item: null }, s.id)}
+					>
+						{s.name}
+					</button>
+				))}
+			</div>
 			<button
+				className={active ? 'icon' : 'primary'}
+				title={active ? '+ Отбор' : 'Создать отбор'}
+				aria-label={active ? '+ Отбор' : 'Создать отбор'}
 				disabled={pending}
 				onClick={() => {
 					setName('')
 					setMode('new')
 				}}
 			>
-				{active ? '+ Отбор' : 'Создать отбор'}
+				{active ? <Icon name="add" /> : 'Создать отбор'}
 			</button>
 			{active && (
 				<button
+					className="icon"
+					title="Переименовать"
+					aria-label="Переименовать"
 					disabled={pending}
 					onClick={() => {
 						setName(active.name)
 						setMode('rename')
 					}}
 				>
-					Переименовать
+					<Icon name="rename" />
 				</button>
 			)}
 			{mode && (

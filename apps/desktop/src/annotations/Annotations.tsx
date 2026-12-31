@@ -1,28 +1,29 @@
 import { useState } from 'react'
+import { Icon } from '../Icon'
 import { Dialog } from '../Dialog'
 import type { Card, Edit, Options } from '../bridge/client'
 import type { Lane } from '../context/navigation'
-export function Annotations({
+interface Props {
+	card?: Card
+	pending: boolean
+	edit: (edit: Edit) => void
+}
+
+export function Filters({
 	card,
 	lane,
 	pending,
 	options,
-	edit,
 	apply,
-}: {
-	card?: Card
+	edit,
+}: Props & {
 	lane?: Lane
-	pending: boolean
 	options: Options
-	edit: (edit: Edit) => void
 	apply: (options: Options) => void
 }) {
-	const [open, setOpen] = useState(false)
 	const index = lane && card ? lane.offset + lane.ids.indexOf(card.id) : -1
-	const note = card?.note
-	const close = () => setOpen(false)
 	return (
-		<div className="toolbar notes">
+		<div className="filter-tools">
 			<form
 				className="filter"
 				key={options.tag}
@@ -81,9 +82,25 @@ export function Annotations({
 					</button>
 				</>
 			)}
+		</div>
+	)
+}
+
+export function Annotations({ card, pending, edit }: Props) {
+	const [open, setOpen] = useState(false)
+	const note = card?.note
+	const close = () => setOpen(false)
+	return (
+		<>
 			{card && (
-				<button disabled={pending} onClick={() => setOpen(true)}>
-					Заметки и теги
+				<button
+					className="icon"
+					aria-label="Заметки и теги"
+					title="Заметки и теги"
+					disabled={pending}
+					onClick={() => setOpen(true)}
+				>
+					<Icon name="notes" />
 				</button>
 			)}
 			{note && (
@@ -150,6 +167,6 @@ export function Annotations({
 					</form>
 				</Dialog>
 			)}
-		</div>
+		</>
 	)
 }

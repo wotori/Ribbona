@@ -2,7 +2,9 @@ import type { Board } from '../context/navigation'
 import { invoke, isTauri } from '@tauri-apps/api/core'
 import s1 from '../../../../tests/scenarios/S1.json'
 
-export type Example = 'interview' | 'posters'
+import { naples } from '../naples'
+
+export type Example = keyof typeof examples
 export interface Note {
 	tags: string[]
 	bookmarked: boolean
@@ -16,6 +18,7 @@ export interface Card {
 	rank?: number
 	id: string
 	title: string
+	frame?: number
 	text?: string | null
 	startMs?: number | null
 	endMs?: number | null
@@ -61,11 +64,13 @@ export interface Client {
 	request(view: View, action: Action, selection?: string | null, offset?: number): Promise<View>
 	close(view: View): Promise<void>
 }
-export const examples = s1
+export const examples = { interview: s1.interview, posters: s1.posters, naples }
 export const desktop = isTauri()
 export const ribbons = ['material', 'candidates', 'final'] as const
 export const names = ['Материал', 'Кандидаты', 'Финал']
 const labels: Record<string, string> = {
+	street: 'Улица',
+	portraits: 'Портреты',
 	teaser: 'Тизер',
 	film: 'Фильм',
 	print: 'Печать',
@@ -93,7 +98,7 @@ interface Demo {
 }
 const demos = new Map<string, Demo>()
 function exampleView(kind: Example): View {
-	const data = s1[kind]
+	const data = examples[kind]
 	const tracks = new Map<string, Track>()
 	for (const [id, positions] of Object.entries(data.selections)) {
 		tracks.set(id, {

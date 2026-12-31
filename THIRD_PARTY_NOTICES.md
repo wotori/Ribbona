@@ -47,6 +47,33 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
+## Naples, 1944
+
+The offline photography example and its screenshots use 13 photographs by
+Wayne Miller, U.S. Navy, August 1944. The U.S. National Archives holds the
+originals. The linked Wikimedia Commons records identify them as U.S. Navy
+works in the public domain in the United States.
+
+The desktop includes reduced JPEG previews (up to 640 pixels per side).
+The numbering, short captions and selections are illustrative. The landing
+page crops previews to fit the strip. Each ribbon displays the entire frame.
+
+| Frame | Preview file | Source record |
+| --- | --- | --- |
+| 01 | `30.jpg` | [Doorway](https://commons.wikimedia.org/wiki/File:%22Children_of_Naples%22._Children_play_while_mother_works._August_1944.jpg) |
+| 02 | `31.jpg` | [Crossing the street](https://commons.wikimedia.org/wiki/File:80-G-474128_(TR-11306)_(23631536295).jpg) |
+| 03 | `44.jpg` | [Cart](https://commons.wikimedia.org/wiki/File:%E2%80%9CChildren_In_Naples,_Italy%E2%80%9D._Boys_on_cart._August_1944._U.S._Navy_Photograph.jpg) |
+| 04 | `43.jpg` | [Newspapers](https://commons.wikimedia.org/wiki/File:%E2%80%9CChildren_In_Naples,_Italy%E2%80%9D._Boys_and_newspapers._Photographed_by_Lieutenant_Wayne_Miller,_July_1944._U.S._Navy_Photograph,_now_in_the_collections_of_the_National_Archives.jpg) |
+| 05 | `52.jpg` | [At work](https://commons.wikimedia.org/wiki/File:%E2%80%9CChildren_In_Naples,_Italy%E2%80%9D._Little_boys_at_work._Photographed_by_Lieutenant_Wayne_Miller,_July_1944._U.S._Navy_Photograph,_now_in_the_collections_of_the_National_Archives.jpg) |
+| 06 | `34.jpg` | [Five boys](https://commons.wikimedia.org/wiki/File:Children_in_Naples,_Italy._A_group_of_little_Italian_boys_pose._August_1944.jpg) |
+| 07 | `51.jpg` | [Laundry](https://commons.wikimedia.org/wiki/File:%E2%80%9CChildren_In_Naples,_Italy%E2%80%9D._Little_boy._Photographed_by_Lieutenant_Wayne_Miller,_July_1944._U.S._Navy_Photograph,_now_in_the_collections_of_the_National_Archives.jpg) |
+| 08 | `33.jpg` | [Fruit](https://commons.wikimedia.org/wiki/File:Boy_enjoying_fruit._Naples,_August_1944.jpg) |
+| 09 | `37.jpg` | [Brother and sister](https://commons.wikimedia.org/wiki/File:Little_girl_holds_her_apparently_blind_baby_brother._Naples,_August_1944._U.S._Navy_Photograph,_now_in_the_collections_of_the_National_Archives.jpg) |
+| 10 | `53.jpg` | [Headscarf](https://commons.wikimedia.org/wiki/File:%E2%80%9CChildren_In_Naples,_Italy%E2%80%9D._Little_girl_along_the_street._Photographed_by_Lieutenant_Wayne_Miller,_July_1944._U.S._Navy_Photograph,_now_in_the_collections_of_the_National_Archives.jpg) |
+| 11 | `45.jpg` | [Street game](https://commons.wikimedia.org/wiki/File:%E2%80%9CChildren_In_Naples,_Italy%E2%80%9D._Children_playing_in_the_streets._Photographed_by_Lieutenant_Wayne_Miller,_July_1944._U.S._Navy_Photograph,_now_in_the_collections_of_the_National_Archives.jpg) |
+| 12 | `47.jpg` | [Waterfront](https://commons.wikimedia.org/wiki/File:%E2%80%9CChildren_In_Naples,_Italy%E2%80%9D._Children_playing._Photographed_by_Lieutenant_Wayne_Miller,_July_1944._U.S._Navy_Photograph,_now_in_the_collections_of_the_National_Archives.jpg) |
+| 13 | `32.jpg` | [Mother at work](https://commons.wikimedia.org/wiki/File:80-G-474141_(TR-13028)_(23631491335).jpg) |
+
 ## Dependencies and sources
 
 The first alpha inventory covers Rust registry packages locked by both Cargo

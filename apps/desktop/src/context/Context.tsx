@@ -14,7 +14,7 @@ export function Context({
 	const [before, after] = board.source
 	return (
 		<div className="context" aria-label="Соседи в исходнике">
-			<span>Исходник</span>
+			<div>Исходник</div>
 			<button
 				disabled={!before || pending}
 				title="Предыдущая в исходнике  ["

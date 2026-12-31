@@ -1,8 +1,9 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { Photo } from '../naples/Photo'
 import { Artwork } from '../Artwork'
 import { Thumbnail } from '../import/Thumbnail'
 import { direction, label, type Lane } from '../context/navigation'
-import { span } from './geometry'
+import { span, gap } from './geometry'
 import type { Card, View } from '../bridge/client'
 
 function time(ms: number) {
@@ -20,6 +21,8 @@ function Content({ card: c, view, version }: { card: Card; view: View; version: 
 					</span>
 					<span className="quote">{c.text}</span>
 				</>
+			) : view.example === 'naples' && c.frame ? (
+				<Photo frame={c.frame} />
 			) : view.example ? (
 				<Artwork kind="posters" variant={Number(c.id)} />
 			) : (
@@ -46,9 +49,9 @@ export function Ribbon({ name, lane, size, view, cards, version, go, pending }: 
 	const box = useRef<HTMLDivElement>(null)
 	const [width, setWidth] = useState(760)
 	const index = view.focus === null ? -1 : lane.ids.indexOf(view.focus)
-	const cell = Math.min(size, Math.max(100, width - 8))
+	const cell = Math.min(size, Math.max(80, width - 2 * gap))
 	const { from, to, shift, start, visible } = span(
-		width - 8,
+		width - 2 * gap,
 		cell,
 		lane.ids.length,
 		index < 0 ? (lane.offset ? 10 : 0) : index,
@@ -68,7 +71,7 @@ export function Ribbon({ name, lane, size, view, cards, version, go, pending }: 
 		reveal()
 		if (typeof ResizeObserver === 'undefined') return
 		const observer = new ResizeObserver(reveal)
-		const workspace = current.closest('main')
+		const workspace = current.closest('.board')
 		if (workspace) observer.observe(workspace)
 		window.addEventListener('resize', reveal)
 		return () => {
@@ -82,10 +85,13 @@ export function Ribbon({ name, lane, size, view, cards, version, go, pending }: 
 			: direction(lane, view.focus, d)
 	const wheel = useRef(0)
 	return (
-		<section className={'lane' + (index >= 0 ? ' active' : '')} aria-label={name}>
+		<section
+			className={'lane' + (index >= 0 ? ' active' : '') + (!lane.total ? ' vacant' : '')}
+			aria-label={name}
+		>
 			<div className="lane-info">
 				<h2>
-					{name} <small>{lane.total}</small>
+					{name} <small>{String(lane.total).padStart(2, '0')}</small>
 				</h2>
 				<div className="steps">
 					{[-1, 1].map((d) => {
@@ -128,7 +134,8 @@ export function Ribbon({ name, lane, size, view, cards, version, go, pending }: 
 							return (
 								<button
 									key={id}
-									className="card"
+									className={c.text ? 'card transcript' : 'card'}
+									title={c.text || undefined}
 									disabled={!view.selection}
 									aria-pressed={checked}
 									style={{ width: cell }}
@@ -140,11 +147,6 @@ export function Ribbon({ name, lane, size, view, cards, version, go, pending }: 
 									onClick={() => !pending && go(id)}
 								>
 									<Content card={c} view={view} version={version} />
-									{checked && (
-										<span className="check" aria-hidden>
-											✓
-										</span>
-									)}
 								</button>
 							)
 						})}

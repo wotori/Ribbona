@@ -29,7 +29,7 @@ dialog.studio[open] {
 	background: #1b1c20;
 }
 .studio-head strong {
-	font-size: 18px;
+	font-size: 15px;
 	margin-right: auto;
 	max-width: 37vw;
 	text-overflow: ellipsis;
@@ -44,7 +44,7 @@ dialog.studio[open] {
 	color: #abd9bc;
 	background: #22342f;
 	padding: 5px 12px;
-	border-radius: 24px;
+	border-radius: 2px;
 }
 .studio button,
 .studio select {
@@ -96,7 +96,7 @@ dialog.studio[open] {
 	grid-template-columns: minmax(0, 1fr);
 	grid-template-rows: minmax(0, 1fr);
 	background: #101113;
-	border-radius: 12px;
+	border-radius: 0;
 	margin: 14px 0;
 	overflow: hidden;
 }
@@ -127,7 +127,7 @@ dialog.studio[open] {
 	width: 100%;
 	object-fit: contain;
 	background: #121316;
-	border-radius: 6px;
+	border-radius: 0;
 	display: block;
 	margin-bottom: 5px;
 }

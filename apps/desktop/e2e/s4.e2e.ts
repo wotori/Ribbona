@@ -45,7 +45,7 @@ test('S4 • Classic history, recovery and independent selections', async ({ pag
 		await expect(confirm).toBeEnabled()
 		await page.screenshot({ path: info.outputPath('classic.png') })
 		await confirm.press('Enter')
-		await expect(page.locator('footer span')).toContainText('E')
+		await expect(page.locator('footer .filename')).toContainText('E')
 		await click('Print')
 		await expect(button('Print')).toHaveAttribute('aria-pressed', 'true')
 		await click('← К проектам')
@@ -56,7 +56,8 @@ test('S4 • Classic history, recovery and independent selections', async ({ pag
 		await click('Открыть проект…')
 		await expect(button('Print')).toHaveAttribute('aria-pressed', 'true')
 		await click('Classic')
-		await expect(page.locator('footer span')).toHaveText('E')
+		await expect(page.locator('footer .filename')).toHaveText('E')
+		await click('Инструменты')
 		const pull = async (again: boolean) => {
 			await click('Higgsfield…')
 			await expect(page.getByText(/Облачный импорт отключён/)).toBeVisible()

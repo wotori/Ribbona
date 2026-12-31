@@ -15,7 +15,15 @@ interface Preview {
 }
 type Choice = 'folder' | 'files' | 'drop'
 
-export function Inputs({ view, refresh }: { view: View; refresh: () => void }) {
+export function Inputs({
+	view,
+	refresh,
+	expanded,
+}: {
+	view: View
+	refresh: () => void
+	expanded: boolean
+}) {
 	const { session } = view
 	const [preview, setPreview] = useState<Preview | null>(null)
 	const [status, setStatus] = useState('')
@@ -103,18 +111,20 @@ export function Inputs({ view, refresh }: { view: View; refresh: () => void }) {
 	}
 	return (
 		<div className="inputs">
-			<button
-				className="primary"
-				disabled={!!status || !!preview}
-				onClick={() => choose('files')}
-			>
-				+ Файлы…
-			</button>
-			<button disabled={!!status || !!preview} onClick={() => choose('folder')}>
-				Папка…
-			</button>
-			<Library view={view} disabled={!!status || !!preview} refresh={refresh} />
-			<span>Или перетащите сюда JPEG, PNG и JSON</span>
+			<div className="import-actions" hidden={!expanded}>
+				<button
+					className="primary"
+					disabled={!!status || !!preview}
+					onClick={() => choose('files')}
+				>
+					+ Файлы…
+				</button>
+				<button disabled={!!status || !!preview} onClick={() => choose('folder')}>
+					Папка…
+				</button>
+				<Library view={view} disabled={!!status || !!preview} refresh={refresh} />
+				{!view.count && <span>Или перетащите сюда JPEG, PNG и JSON</span>}
+			</div>
 			{message && <strong role="status">{message}</strong>}
 			{error && <div role="alert">{error}</div>}
 			{(status || preview) && (
