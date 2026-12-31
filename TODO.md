@@ -84,6 +84,7 @@ remains blocked. The application cannot access a real account.
 | --- | --- |
 | Store one layout per selection and protect revisions | Schema 11, validated references, private copy and restore |
 | Edit references on a free canvas and return to the same selection | Shelf, zoom, arrange, groups, notes and session undo |
+| Revisit a series from the canvas and branch from a pick | [Two rounds](docs/desktop.md#revisit-a-series), selection-scoped filtering, reference thumbnails and a restart test |
 | Exercise restart, conflict recovery and warm pan | [Canvas walkthrough and limits](docs/qa/Canvas.md) |
 
 Follow-up testing covers large original files, memory pressure and physical

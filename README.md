@@ -17,8 +17,9 @@ can still be undecided for print.
 
 ### Try it in a minute
 
-The current source includes the new contact sheet. The earlier **alpha.1**
-download still uses the original layout and has the poster and interview examples.
+The current source includes the new contact sheet and series navigation.
+The earlier **alpha.1** download still uses the original layout and has the
+poster and interview examples.
 
 1. Open **Неаполь, 1944** (Naples). Press **F** to hide the controls.
 2. Move the framed photograph to Final with **Shift+↑**. Press **U** to undo.
@@ -34,6 +35,20 @@ It works on local files. Generation and cloud examples run against a simulator.
 > **Alpha builds** can change the project database when you open it for editing.
 > Work on a copy and keep independent backups. Read the [platform notes](docs/quick-start.md)
 > before using a download.
+
+## From one pick to the next series
+
+A2 wins the first round. Press **B** to put it on the canvas. Open its
+history and start another draft with A2 as the reference. Once you choose
+B3, put it next to A2. A thin teal frame marks work connected to a series.
+
+![A2 and B3 on the same canvas, with B3 selected in orange](docs/qa/branches.png)
+
+Select A2 and choose **Серия A ↗** to revisit the other proposals. A1 is still
+a candidate. A3 and A4 are still in Material. The project keeps the prompts
+and the rejected work, even if you remove A2 from the canvas.
+[Walk through the two rounds](docs/desktop.md#revisit-a-series). This preview
+uses an offline simulator with four fixed posters.
 
 ## Compare the finalists on a canvas
 

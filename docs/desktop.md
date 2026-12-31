@@ -141,7 +141,8 @@ upgrades the database to schema 11. Work on a copy when testing.
 
 | Task | Control |
 | --- | --- |
-| Place a reference | Click a thumbnail to center it or drag it to the desired spot. Pick a ribbon to filter the shelf. The orange button adds new images from this page. |
+| Send a pick to the canvas | Press **B** or choose **На холст ↗** in the ribbons. A new picture goes to the right of the composition. Repeating the action locates the existing placement. |
+| Place a reference | Click a thumbnail to center it or drag it to the desired spot. Pick a ribbon to filter the shelf. Use **Добавить** to place new images from this page. |
 | Find an image | Click an already placed thumbnail, or use the shortcut for the focused image. Select one image and click **В ленте ↗** to reveal it in the selection. |
 | Move the view | Drag empty space, hold Space and drag over a card, or use the middle button. Zoom with the wheel or the zoom buttons. |
 | See the whole composition | Double-click the background or use **Вписать всё**. Double-click an object to fit it. F fits the selection or the whole canvas. |
@@ -157,6 +158,46 @@ outline and undo history reset when leaving the canvas.
 If **Продолжить** cannot verify a recent folder within five seconds, choose
 **Открыть проект…** and select the folder in the system dialog. The timeout
 applies to the read-only identity check. A late reply cannot open a project.
+
+## Revisit a series
+
+In a local project, [make a demo series](#visual-projects) and choose a ready
+poster. **Серия A в лентах ↗** shows the completed variants in this selection.
+An unfinished slot appears only once a result arrives and the view refreshes.
+Use **Shift+↑** to move A1 to Candidates and A2 to Final.
+
+![The four variants of series A split between the three ribbons](qa/series-ribbons.png)
+
+Press **B** on A2. A teal outline marks a result or a source with descendants.
+Orange marks the current canvas selection. The star means Final. An imported
+picture on its own has no series, even if its file matches a generated image.
+
+- **Серия A ↗** shows A2 with its siblings at their current ranks. Click the
+  series label or press **Esc** to clear the filter. `[` and `]` reveal
+  neighbors in the full source order. **Esc** returns to the filtered pick.
+  Tag filters intersect the series. Undo and Final export still operate on
+  the whole selection. Clear filters before reordering a presentation.
+- **В ленте ↗** goes to the same image among all the other cards.
+- **История** follows references to the left and results to the right.
+  Click a thumbnail to follow a link. The view loads the immediate neighborhood
+  of one image at a time, up to 24 nodes. A result can have two parents.
+  Choose **Начать ветку отсюда** to make A2 the reference for a new draft.
+  Review the prompt, create a second demo series and pin B3 with **B**.
+
+![From B3 back to its source A2, with the other results of B alongside it](qa/lineage.png)
+
+### Where the files live
+
+The folder chosen for a project contains `project.sqlite3` and `objects/`.
+The database holds item identities, frozen requests, reference links,
+ribbon placements and canvas coordinates. Each unique original has one file
+named by its SHA-256 digest under `objects/`. Identical output bytes can belong
+to separate cards with distinct prompts. Changing ranks or pinning a result
+does not move the original. The series filter is temporary.
+
+Use [a private project copy or history archive](export.md) to move the work.
+The history archive also has readable `history.txt` and `history.json`.
+For a client, export **Финал** as PNG and review the images before sending.
 
 ## Visual projects
 
@@ -178,7 +219,8 @@ applies to the read-only identity check. A late reply cannot open a project.
 5. The series menu shows slots in number order. Select a result and open
    **История** to follow a role to a parent. Pin an image to compare two
    branches at the same scale. **Начать ветку отсюда** creates a new draft.
-   Existing pinned references carry over. Choose **Скопировать запрос** next
+   If references are pinned, explicitly allow their replacement in the new
+   draft. The original keeps its pins. Choose **Скопировать запрос** next
    to the series label to duplicate the complete original request, including
    its reference order and original brief. This starts no jobs. **Показать в отборе** returns to the
    board with the selected item focused. Use **Финал** to promote it.

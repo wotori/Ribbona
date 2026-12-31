@@ -16,10 +16,11 @@ and dependency caches in place, run the following commands.
 
 ```sh
 cargo test --locked --offline -p ribbona-storage --test canvas
+cargo test --locked --offline -p ribbona-jobs --test series
 cd apps/desktop
 npm run build
 npm test
-npm run e2e -- canvas.e2e.ts
+npm run e2e -- canvas.e2e.ts series.e2e.ts
 (cd src-tauri && cargo test --locked --offline)
 ```
 
@@ -28,6 +29,14 @@ npm run e2e -- canvas.e2e.ts
   transcript exclusion and isolation between selections. Layouts and focus
   survive reopening, portable copy and history restore. Public delivery
   excludes the private note.
+- [Series projection](../../crates/jobs/tests/series.rs) checks empty slots,
+  out-of-order results, duplicate bytes across runs, tag intersection, cache
+  changes and the difference between persisted and displayed focus.
+- [Two rounds](../../apps/desktop/e2e/series.e2e.ts) ranks A1 and A2, pins
+  A2 twice with one write, confirms a new reference on a copy of a pinned
+  draft, and adds B3. After restarting the Rust process, B3 leads back to
+  A2 and all four A variants. Both finalists keep their rank. Each launch
+  requires an explicit action. The local provider uses fixed test posters.
 - [Geometry](../../apps/desktop/src/features/canvas/model.test.ts) checks
   cursor-anchored zoom, rotation, scaling limits, packing and snapshot equality.
 - [Desktop](../../apps/desktop/e2e/canvas.e2e.ts) runs Playwright in Chrome
