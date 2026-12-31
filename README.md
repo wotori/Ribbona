@@ -1,18 +1,31 @@
 # Ribbona
 
-A local workspace for choosing creative material. Compare alternatives in
-ribbons, place references side by side and keep the source of each choice.
+**Choose what belongs in the final cut.** Ribbona is an offline desktop
+workspace for comparing images and timed transcript excerpts. Keep separate
+shortlists for different uses of the same material.
 
-A line from an interview can be a finalist for a teaser and remain undecided
-for the full film. A poster that missed the cut can still supply the final
-palette. Keep both decisions in the same project.
+[Download the alpha](https://github.com/wotori/Ribbona/releases) · [Quick start](docs/quick-start.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/wotori/Ribbona/discussions)
 
-Today you can work with still images, locally generated variations and timed
-transcript excerpts. [Audio and video selection](docs/selection.md) is a
-proposed extension.
+![The same set of twelve posters can be ranked separately for print and screen](docs/qa/ribbons.png)
 
-The [roadmap](TODO.md) tracks the work. Start with the [acceptance scenarios](docs/scenarios.md)
-and [project boundaries](docs/adr/001-boundaries.md).
+Each row is a **ribbon**. Move a card up from Material to Candidates to Final.
+Use the arrow keys to compare neighbors in a ribbon. Jump back into the
+original sequence whenever you need context. A favorite for the screen
+can still be undecided for print.
+
+### Try it in a minute
+
+1. Open **Тихий порт** (Quiet Harbor). Select poster 06 and press Shift+↑.
+2. Switch from **Печать** (Print) to **Экран** (Screen) and back. Each selection remembers its own decisions.
+3. For a persistent project, choose **+ Новый проект**, import JPEG or PNG files and open **Холст** (Canvas).
+
+The alpha has a Russian interface, an English CLI and two built-in examples.
+It works on local files. Generation and cloud examples run against a simulator.
+[Audio and video selection](docs/selection.md) is planned.
+
+> **Alpha builds** can change the project database when you open it for editing.
+> Work on a copy and keep independent backups. Read the [platform notes](docs/quick-start.md)
+> before using a download.
 
 ## Compare the finalists on a canvas
 
@@ -97,13 +110,9 @@ Open the two standalone HTML sketches locally in a browser. They use synthetic m
 - [Selection](docs/prototypes/ImageGrid-Next.html) — move item 06 up with Shift + ↑, then switch selections.
 - [Visual project](docs/prototypes/ImageGrid-Visual-Project.html) — branch a poster design from a previous choice and inspect the prompt.
 
-These sketches illustrate interactions. Their demo exports are separate from the future project format.
-The original [ImageGrid by Alex A. Naanou](https://github.com/flynx/ImageGrid)
-introduced the ribbon workflow. The [Classic revision](https://github.com/wotori/ImageGrid/pull/1)
-and the [development history before separation](https://github.com/wotori/ImageGrid/pull/2)
-remain available in the fork.
+These historical prototypes use the former product name. Their exports are separate from live projects.
 
-## Build the experiment
+## Build Ribbona
 
 From this directory, run `cargo fetch --locked` once with the pinned toolchain installed.
 Use `cargo run --locked --offline -- --help` for the available commands. See [build and test instructions](CONTRIBUTING.md).
@@ -180,5 +189,17 @@ The stable ID is `city`. The first edit changes the revision from 0 to 1. Reusin
 old revision for a different title returns exit code 3 and preserves the last edit.
 Exit code 2 means invalid syntax. Other project errors return 1.
 
-Use the [local commands](docs/cli.md) to save selections and undo history. `info` is read-only. Opening an older Next project
+Use the [local commands](docs/cli.md) to save selections and undo history. `info` is read-only. Opening an older ImageGrid Next project
 for editing can perform a [verified schema upgrade](docs/adr/003-storage.md).
+
+## Community and origins
+
+The original [ImageGrid by Alex A. Naanou](https://github.com/flynx/ImageGrid)
+introduced the ribbon workflow. The [Classic revision](https://github.com/wotori/ImageGrid/pull/1)
+and the [development history before separation](https://github.com/wotori/ImageGrid/pull/2)
+remain available in the fork.
+
+[Report a bug](https://github.com/wotori/Ribbona/issues) · [Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [Engineering checklist](TODO.md)
+
+Ribbona's original work is licensed under [Apache 2.0](LICENSE).
+See [third-party notices](THIRD_PARTY_NOTICES.md) and [dependency licenses](THIRD_PARTY_LICENSES.txt).

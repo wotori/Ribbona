@@ -17,7 +17,7 @@ npm run tauri dev
 Use `npm run dev` alone to exercise the browser client at 127.0.0.1 port 1420.
 The two synthetic examples use the S1 fixture with local artwork. Browser mode
 offers no filesystem picker. Close an example to discard its temporary state.
-In the desktop window, choose **Открыть проект…** and select a Next project directory.
+In the desktop window, choose **Открыть проект…** and select a Ribbona project directory.
 The native picker keeps system paths in Rust. Errors return to the start screen.
 
 Use `npm run tauri build -- --no-bundle` for the local executable. This command embeds
@@ -30,7 +30,7 @@ for its main window. No filesystem, shell, HTTP or external opener plugin is ena
 
 Use **Импорт Classic…** on the start screen. Choose the shoot or its
 `.ImageGrid` child, select a date and check the summary. Choose a destination
-outside the archive. Next creates a new subdirectory and opens the copy.
+outside the archive. Ribbona creates a new subdirectory and opens the copy.
 If a revision failed during a Classic save, explicitly choose an older one.
 Read the [supported fields and limits](compatibility.md) before importing.
 

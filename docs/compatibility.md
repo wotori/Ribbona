@@ -22,7 +22,7 @@ sections and missing originals are included in the preview. Limits include
 
 The oracle is [Viewer/imagegrid/file.js at 1116387f](https://github.com/wotori/ImageGrid/blob/1116387fa0c3623a8c8541f5a830c40f88ec31ab/Viewer/imagegrid/file.js).
 In a disposable checkout of that revision with Viewer dependencies installed,
-run the following from Next. The example uses synthetic artwork only.
+run the following from the Ribbona repository root. The example uses synthetic artwork only.
 
 ```sh
 node tests/classic/s4.cjs "$CLASSIC_VIEWER" > "$TMPDIR/s4-reference.json"
@@ -50,7 +50,7 @@ shoot="tests/fixtures/classic31/Trip.ImageGrid backup"
 ```
 
 The source command reads the frozen layout, per-image rotation, tag maps
-and ID correspondence from Next. Each transfer has new item IDs. Collections
+and ID correspondence from Ribbona. Each transfer has new item IDs. Collections
 keep their own order, focus and membership as independent selections. Ordinary
 new imports join the main sequence. The editable board maps the top and bottom
 ribbons to Final and Material, with any middle ribbons in Candidates. A single
@@ -61,7 +61,7 @@ bookmark becomes a selection bookmark.
 
 Missing originals leave labeled cards with no substitute file. Restore the
 originals in the source and import again into a fresh destination for a complete
-copy. The Next relink operation requires a previously verified digest.
+copy. The Ribbona relink operation requires a previously verified digest.
 Additional fields such as flips and preview maps are reported. Exporting original
 bytes preserves the input as stored. Rendered thumbnails, PNG deliveries and
 new attachments honor the imported rotation.

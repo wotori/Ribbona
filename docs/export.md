@@ -38,7 +38,7 @@ Treat a private copy as sensitive even if the public selection is safe to share.
 "$ig" show city-copy teaser
 ```
 
-This private folder is already a restored Next instance. It gets a fresh ID at
+This private folder is already a restored Ribbona instance. It gets a fresh ID at
 creation. The manifest records its parent ID, schema, revision and initial hashes.
 After editing, the live database naturally diverges from its initial hash. Use
 `verify` to check the current database and objects. To start another independent

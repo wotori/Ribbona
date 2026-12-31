@@ -11,7 +11,7 @@ run without a provider account. There is no external board format dependency.
 
 ## Reproduce
 
-From the Next workspace with the [desktop prerequisites](../desktop.md)
+From the Ribbona workspace with the [desktop prerequisites](../desktop.md)
 and dependency caches in place, run the following commands.
 
 ```sh

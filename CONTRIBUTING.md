@@ -1,4 +1,28 @@
-# Building Ribbona
+# Contributing to Ribbona
+
+Try a real selection task with synthetic data. Reports about unclear controls,
+migration, accessibility and platform differences are especially useful.
+See the [roadmap](ROADMAP.md), [engineering tasks](TODO.md) and
+[code of conduct](CODE_OF_CONDUCT.md).
+
+## Proposing a change
+
+1. Check existing issues and [discussions](https://github.com/wotori/Ribbona/discussions).
+   For sensitive reports use the [security policy](SECURITY.md).
+2. Fork the repository, branch from `main` and keep each pull request focused
+   on one behavior. Use an English conventional commit, for example
+   `fix(storage): preserve the selection when a source is missing`.
+3. Describe the workflow and include a regression test. Use synthetic data
+   in screenshots and fixtures. Explain any dependency or schema changes.
+4. Run the relevant checks below. Include platform and tool versions, what
+   you tried and anything you could not verify. A draft PR is welcome.
+
+By contributing you agree to license your original contribution under the
+project's [Apache 2.0 license](LICENSE). Keep third-party notices and identify
+the source and terms of new material. No external account or payment is
+needed to test Ribbona locally.
+
+## Building locally
 
 Run the workspace commands from the repository root. The toolchain file pins the Rust compiler, rustfmt
 and Clippy. Use rustup with a native linker on your platform. On macOS use the Xcode command line
