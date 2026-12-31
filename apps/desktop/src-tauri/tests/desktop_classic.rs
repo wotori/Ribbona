@@ -57,9 +57,26 @@ fn bind_to_snapshot_and_destination_outside_classic() {
     .unwrap();
     assert!(c.commit(&k, &t, &dest).unwrap_err().contains("устарел"));
     assert!(!dest.exists());
+    // Staging must also reject a destination in an unrelated Classic
+    // archive. This exercises the ancestor check even on a locked source.
+    let other = dir.join("other");
+    copy(&root, &other);
     let (k, t) = ticket(&c, &root);
-    let moved = dir.join("other");
-    fs::rename(&root, &moved).unwrap();
+    let nested = other.join(".ImageGrid/new");
+    assert!(c.commit(&k, &t, &nested).unwrap_err().contains("вне архива"));
+    assert!(!nested.exists());
+
+    let (k, t) = ticket(&c, &root);
+    let moved = dir.join("moved");
+    if let Err(error) = fs::rename(&root, &moved) {
+        // Windows can pin the directory while its preview handles are
+        // open. Only accept ERROR_SHARING_VIOLATION, and prove that
+        // cancelling releases the handles and invalidates the ticket.
+        assert!(cfg!(windows) && error.raw_os_error() == Some(32), "{error}");
+        assert!(!moved.exists());
+        c.cancel(&k);
+        fs::rename(&root, &moved).unwrap();
+    }
     assert!(c.commit(&k, &t, &moved.join("new")).is_err());
     assert!(!moved.join("new").exists());
     let (k, t) = ticket(&c, &moved);
