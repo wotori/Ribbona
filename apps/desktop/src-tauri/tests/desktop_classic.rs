@@ -63,7 +63,11 @@ fn bind_to_snapshot_and_destination_outside_classic() {
     copy(&root, &other);
     let (k, t) = ticket(&c, &root);
     let nested = other.join(".ImageGrid/new");
-    assert!(c.commit(&k, &t, &nested).unwrap_err().contains("вне архива"));
+    assert!(
+        c.commit(&k, &t, &nested)
+            .unwrap_err()
+            .contains("вне архива")
+    );
     assert!(!nested.exists());
 
     let (k, t) = ticket(&c, &root);
