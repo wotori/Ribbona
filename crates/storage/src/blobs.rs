@@ -60,8 +60,10 @@ fn objects(root: &Dir, create: bool) -> Result<Dir, Error> {
 }
 
 fn sync_dir(_dir: &Dir) -> Result<(), Error> {
+    // cap-std may supply an O_PATH descriptor on Linux. A duplicate
+    // remains O_PATH, so fsync needs a readable handle to the same directory.
     #[cfg(unix)]
-    _dir.try_clone()?.into_std_file().sync_all()?;
+    _dir.open(".")?.sync_all()?;
     Ok(())
 }
 

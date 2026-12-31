@@ -26,8 +26,12 @@ fn publish(src: &Path, dest: &Path) -> Result<(), Error> {
 }
 #[cfg(windows)]
 fn publish(src: &Path, dest: &Path) -> Result<(), Error> {
-    // Windows directory moves fail if the target already exists.
-    fs::rename(src, dest)?;
+    // std::fs::rename can replace an empty destination directory. The
+    // Windows tempfile backend uses MoveFileExW without REPLACE_EXISTING.
+    // The enclosing temporary directory still owns cleanup on failure.
+    tempfile::TempPath::try_from_path(src)?
+        .persist_noclobber(dest)
+        .map_err(|e| e.error)?;
     Ok(())
 }
 #[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
