@@ -93,16 +93,16 @@ fn never_follows_external_paths() {
         .join(".ImageGrid")
         .join(format!("{END}-images-diff.json"));
     let marker = fixture().join("A.png");
-    let mut files = vec![
+    let files = [
         marker.to_string_lossy().to_string(),
         format!("../{}", marker.display()),
         "C:\\outside.png".into(),
+        #[cfg(unix)]
+        {
+            std::os::unix::fs::symlink(&marker, tmp.path().join("link")).unwrap();
+            "link".into()
+        },
     ];
-    #[cfg(unix)]
-    {
-        std::os::unix::fs::symlink(&marker, tmp.path().join("link")).unwrap();
-        files.push("link".into());
-    }
     for path in files {
         fs::write(&target, json!({"B":{"id":"B","path":path}}).to_string()).unwrap();
         let idx = Index::open(tmp.path()).unwrap();
