@@ -12,6 +12,7 @@ use std::collections::{HashMap, HashSet};
 pub struct DisplayOptions {
     pub tag: String,
     pub presentation: bool,
+    pub run: Option<String>,
 }
 fn decode<T: serde::de::DeserializeOwned>(data: Vec<u8>) -> Result<T, Error> {
     serde_json::from_slice(&data).map_err(|_| Error::InvalidProject)
@@ -22,6 +23,7 @@ const BUFFER: usize = 20;
 pub struct Index {
     key: Option<(String, u64, Option<String>)>,
     options: DisplayOptions,
+    series: Option<String>,
     ids: Vec<String>,
     positions: HashMap<String, usize>,
     lanes: Vec<(String, Vec<usize>)>,
@@ -37,6 +39,8 @@ pub struct Lane {
 }
 #[derive(Debug, Serialize)]
 pub struct Board {
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub series: Option<String>,
     pub lanes: Vec<Lane>,
     pub source: [Option<String>; 2],
     pub position: Option<usize>,
@@ -99,6 +103,23 @@ impl Index {
                 *positions = order;
             }
         }
+        // Intersect completed slots with this selection after validating its full
+        // presentation order. Keep the source index intact for neighbour jumps.
+        if let Some(run) = &options.run {
+            if metadata(db)?.schema < 8 {
+                return Err(Error::Missing);
+            }
+            let seq: i64 = db.query_row("SELECT seq FROM runs WHERE id=?1", [run], |r| r.get(0))?;
+            next.series = Some(crate::runs::label(seq as u64));
+            let mut query =
+                db.prepare("SELECT item FROM slots WHERE run=?1 AND item IS NOT NULL")?;
+            let items = query
+                .query_map([run], |r| r.get(0))?
+                .collect::<Result<HashSet<String>, _>>()?;
+            for (_, positions) in &mut next.lanes {
+                positions.retain(|i| items.contains(&next.ids[*i]));
+            }
+        }
         if !options.tag.is_empty() {
             let mut matches = HashSet::new();
             let mut q =
@@ -156,7 +177,7 @@ impl Project {
         let mut focus = active
             .and_then(|s| s.focus.clone())
             .or_else(|| index.ids.first().cloned());
-        if !options.tag.is_empty()
+        if (!options.tag.is_empty() || options.run.is_some())
             && !index
                 .lanes
                 .iter()
@@ -220,6 +241,7 @@ impl Project {
         }
         cards.sort_by_key(|c| c.0);
         let board = Board {
+            series: index.series.clone(),
             lanes,
             position: focus.as_ref().map(|_| anchor + 1),
             source: [

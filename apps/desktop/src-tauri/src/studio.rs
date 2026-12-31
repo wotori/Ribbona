@@ -12,6 +12,7 @@ pub enum StudioCommand {
     Load,
     Canvas {
         selection: String,
+        item: Option<String>,
     },
     CanvasShelf {
         selection: String,
@@ -72,7 +73,7 @@ impl Session {
                     .lock()
                     .map_err(|_| Error::InvalidProject)?
                     .handle(p, action)?,
-                Canvas { selection } => json!(p.canvas(&selection)?),
+                Canvas { selection, item } => json!(p.canvas_for(&selection, item.as_deref())?),
                 CanvasShelf {
                     selection,
                     ribbon,
