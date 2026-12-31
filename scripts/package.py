@@ -3,6 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 import platform
+import re
 import shutil
 import subprocess
 import tarfile
@@ -30,8 +31,19 @@ def package(stage, output):
     if subprocess.check_output([cli, "--version"], text=True).strip() != f"ribbona {VERSION}":
         raise RuntimeError("CLI version does not match package version")
     subprocess.run([cli, "demo", "06"], check=True, stdout=subprocess.DEVNULL)
-    for name in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES.txt", "README.md"):
+    for name in ("LICENSE", "NOTICE", "THIRD_PARTY_NOTICES.md", "THIRD_PARTY_LICENSES.txt"):
         shutil.copy2(ROOT / name, stage)
+    # The download includes an offline first session. Link to the matching
+    # version of longer guides instead of paths absent from the archive.
+    guide = (ROOT / "docs/quick-start.md").read_text(encoding="utf-8")
+    base = f"https://github.com/wotori/Ribbona/blob/v{VERSION}/"
+
+    def link(match):
+        path = (ROOT / "docs" / match[1]).resolve().relative_to(ROOT)
+        return f"]({base}{path.as_posix()})"
+
+    guide = re.sub(r"\]\(([-./a-zA-Z0-9_]+\.md)\)", link, guide)
+    (stage / "README.md").write_text(guide, encoding="utf-8")
     if SYSTEM == "Darwin":
         app = stage / "Ribbona.app"
         subprocess.run(["ditto", desktop / "bundle/macos/Ribbona.app", app], check=True)
