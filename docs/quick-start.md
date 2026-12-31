@@ -25,7 +25,12 @@ See the [first alpha test results and outstanding checks](https://github.com/wot
 
 ## First session
 
-The interface is in Russian. Choose **Город на плёнке** to compare lines of
+The interface is in Russian. In the current source, choose **Неаполь, 1944**
+to compare a street edit and a portrait edit. Press **F** to hide or restore
+the controls, **T** for tools and **?** for the keyboard guide. These controls
+and the photography example were added after the first alpha.
+
+In either version choose **Город на плёнке** to compare lines of
 an interview or **Тихий порт** to select poster designs. These examples use
 temporary state and ship with the application.
 

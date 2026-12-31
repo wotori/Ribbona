@@ -15,7 +15,9 @@ npm run tauri dev
 ```
 
 Use `npm run dev` alone to exercise the browser client at 127.0.0.1 port 1420.
-The two synthetic examples use the S1 fixture with local artwork. Browser mode
+The two synthetic examples use the S1 fixture with local artwork. The third,
+**Неаполь, 1944**, uses [photographs by Wayne Miller](../THIRD_PARTY_NOTICES.md#naples-1944).
+Browser mode
 offers no filesystem picker. Close an example to discard its temporary state.
 In the desktop window, choose **Открыть проект…** and select a Ribbona project directory.
 The native picker keeps system paths in Rust. Errors return to the start screen.
@@ -34,7 +36,7 @@ outside the archive. Ribbona creates a new subdirectory and opens the copy.
 If a revision failed during a Classic save, explicitly choose an older one.
 Read the [supported fields and limits](compatibility.md) before importing.
 
-For a separate offline exercise open a local project, choose **Higgsfield…**,
+For a separate offline exercise open a local project, press **T**, choose **Higgsfield…**,
 then **Exhibition · демо** → **Harbor**. Select folders and placements.
 Changing folders clears the selection. Check the unique count before confirming.
 Open the source line above the ribbons to inspect the available prompt, model
@@ -54,7 +56,15 @@ Choose an existing selection, click a card, then choose its destination in the
 bottom bar. Undo and redo apply to that selection. Each ribbon shows its full count. Rust sends up to 20
 cards per ribbon, centered on the current focus or its source neighborhood.
 The client mounts the visible cards plus up to two on either side. Use the
-scale slider to change card width. A check mark identifies the current card.
+scale slider under **Инструменты** or the **+** and **−** keys to change card
+width. **0** restores automatic sizing. A thin orange border marks the current
+card. Its name appears in the status bar.
+
+**F** hides both bars and the ribbon labels. Selection, moves, undo and source
+navigation stay available. Press **F** or **Escape** to restore the controls.
+**T** toggles the tools for import, filtering and ordering. Drag and drop works
+with the tools hidden. **?** opens a keyboard reference. In the separate canvas
+window **F** retains its original fit command.
 
 Use Left and Right within the current ribbon. Home and End reach its first and
 last cards. The buttons marked with source neighbors and the physical bracket
@@ -93,7 +103,7 @@ From the repository root, run `cargo test --locked --test window` for serialized
 
 ## Bring material into a project
 
-Use **+ Файлы…**, **Папка…** or drop material onto an open local project. The review
+Press **T** or click the sliders icon. Use **+ Файлы…**, **Папка…** or drop material onto an open local project. The review
 shows new and repeated card counts, skipped paths, unsupported files and sample names.
 No input is committed until **Импортировать**. Cancellation is checked between files.
 After a late cancellation the view reports the actual transaction outcome. A failed

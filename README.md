@@ -6,7 +6,9 @@ shortlists for different uses of the same material.
 
 [Download 0.1.0-alpha.1](https://github.com/wotori/Ribbona/releases/tag/v0.1.0-alpha.1) · [Quick start](docs/quick-start.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/wotori/Ribbona/discussions)
 
-![The same set of twelve posters can be ranked separately for print and screen](docs/qa/ribbons.png)
+![Three ribbons of street photographs. An orange frame marks five boys in the middle row.](docs/qa/contact-sheet.png)
+
+[Wayne Miller, Naples, 1944 · U.S. Navy · frame credits](THIRD_PARTY_NOTICES.md#naples-1944)
 
 Each row is a **ribbon**. Move a card up from Material to Candidates to Final.
 Use the arrow keys to compare neighbors in a ribbon. Jump back into the
@@ -15,11 +17,17 @@ can still be undecided for print.
 
 ### Try it in a minute
 
-1. Open **Тихий порт** (Quiet Harbor). Select poster 06 and press Shift+↑.
-2. Switch from **Печать** (Print) to **Экран** (Screen) and back. Each selection remembers its own decisions.
-3. For a persistent project, choose **+ Новый проект**, import JPEG or PNG files and open **Холст** (Canvas).
+The current source includes the new contact sheet. The earlier **alpha.1**
+download still uses the original layout and has the poster and interview examples.
 
-The alpha has a Russian interface, an English CLI and two built-in examples.
+1. Open **Неаполь, 1944** (Naples). Press **F** to hide the controls.
+2. Move the framed photograph to Final with **Shift+↑**. Press **U** to undo.
+3. Press **F** again and switch between **Улица** (Street) and **Портреты** (Portraits). Frame 06 has a different rank in each selection.
+4. **T** opens the tools. Press **?** for shortcuts.
+
+![The same edit with the panels hidden](docs/qa/contact-sheet-focus.png)
+
+Ribbona has a Russian interface and an English CLI.
 It works on local files. Generation and cloud examples run against a simulator.
 [Audio and video selection](docs/selection.md) is planned.
 
@@ -76,7 +84,7 @@ Choose **Импорт Classic…** and select a [Classic 3.1 shoot](docs/compati
 Pick a revision, review missing originals and choose a separate destination.
 Each collection keeps its membership, order and focus in the new project.
 
-The **Higgsfield…** button opens a local practice catalog. One poster belongs
+Open the tools with **T**. The **Higgsfield…** button opens a local practice catalog. One poster belongs
 to two folders. Selecting both gives it one card and two source links. You
 can move it to Final, add a note and import it again without losing that choice.
 [See the offline walkthrough](docs/qa/M3.md). [Cloud access](docs/generation/higgsfield.md)
@@ -88,10 +96,10 @@ is disabled.
 
 Start with the [desktop guide](docs/desktop.md). Choose **Город на плёнке**, select
 line 06 and move it to **Финал**. Switch to **Фильм**. The line stays in the original
-material there. Return to the teaser and undo the edit. The second sample explores
+material there. Return to the teaser and undo the edit. **Тихий порт** (Quiet Harbor) explores
 the same interaction with posters.
 
-The browser preview above uses synthetic examples. The native window also offers
+The browser examples work offline. The native window also offers
 **Новый проект** and **Открыть проект…**. Import JPEG, PNG or a JSON transcript and
 review the file counts before committing. Local project edits survive closing the
 window. Press Shift+Up to promote an item, F2 to isolate its ribbon and Escape
