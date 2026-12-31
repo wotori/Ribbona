@@ -1,6 +1,6 @@
 # ImageGrid Next desktop
 
-Run these commands from `Next/apps/desktop` with the pinned Rust toolchain, Node 24
+Run these commands from `apps/desktop` with the pinned Rust toolchain, Node 24
 or 25 and the system WebView and C/C++ developer tools installed. Linux also needs
 WebKitGTK 4.1 and the GTK development packages. Windows needs WebView2 and MSVC.
 The native shell has a separate Cargo workspace and lockfile. Building the CLI never
@@ -89,7 +89,7 @@ The [shared scenario](../contracts/v1/desktop/session.json) runs against both th
 in-memory TypeScript examples and the persistent Rust adapter.
 
 From `apps/desktop/src-tauri`, run `cargo test --locked --test desktop_session`.
-From `Next`, run `cargo test --locked --test window` for serialized 100k-item pages.
+From the repository root, run `cargo test --locked --test window` for serialized 100k-item pages.
 
 ## Bring material into a project
 

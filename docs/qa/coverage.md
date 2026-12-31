@@ -30,11 +30,11 @@ See the [acceptance scenarios](../scenarios.md).
 
 ## Repeat the comparison
 
-Check the table from `Next/` with `node tests/classic/coverage.mjs`.
+Check the table from the repository root with `node tests/classic/coverage.mjs`.
 To also compare actual results, use Node 24.19.0 and set `CLASSIC` to an absolute path
 to a local Classic checkout with matching, already installed Viewer dependencies.
 Use a scratch working directory outside the source checkout. The following subshell
-starts from `Next/`, creates a fresh temporary tree and retains the reports there.
+starts from the repository root, creates a fresh temporary tree and retains the reports there.
 It needs the pinned Git object and local tools including Bash and ExifTool.
 Classic skips archive checks on Windows and C018 when ExifTool is missing.
 Any skip prevents the checker from declaring a full match.
@@ -47,7 +47,7 @@ Any skip prevents the checker from declaring a full match.
   nodebin=$(dirname "$(command -v node)")
   tmp=$(mktemp -d "${TMPDIR:-/tmp}/classic.XXXXXXXX")
   echo "$tmp"
-  git -C "$next/.." archive "$pin" -- Viewer Archive/media/img/my/work \
+  git -C "$CLASSIC" archive "$pin" -- Viewer Archive/media/img/my/work \
     'legacy/ui (gen1)/images.js' > "$tmp/classic.tar"
   tar -xf "$tmp/classic.tar" -C "$tmp"
   mkdir "$tmp/home" "$tmp/tmp"

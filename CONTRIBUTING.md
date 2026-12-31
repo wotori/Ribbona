@@ -1,6 +1,6 @@
 # Building Next
 
-From the repository root, enter `Next`. Its toolchain file pins the Rust compiler, rustfmt
+Run the workspace commands from the repository root. The toolchain file pins the Rust compiler, rustfmt
 and Clippy. Use rustup with a native linker on your platform. On macOS use the Xcode command line
 tools, on Linux a system C toolchain, and on Windows the MSVC C++ build tools and Windows SDK.
 Storage compiles bundled SQLite. Provision the pinned toolchain and run
@@ -24,7 +24,10 @@ desktop UI and any network transport. Do not introduce production dependencies w
 Use synthetic inputs and a fresh temporary directory for file-based tests. For example, create a
 `tempfile.TemporaryDirectory()` in Python, pass its path as the working directory to the test process
 and clean up only that fixture. Never point tests at a real archive. Scripts use Python 3.9+
-with the standard library unless specified. The Classic baseline check needs the pinned Git tag.
+with the standard library unless specified. The optional Classic comparison uses a separate clone of
+[wotori/ImageGrid](https://github.com/wotori/ImageGrid) with the pinned tag and branch point.
+Run `python3 tests/classic/check_baseline.py --classic /path/to/ImageGrid`.
+Building the workspace and running its unit tests do not require the Classic checkout.
 
 Run `python3 contracts/check.py` for the [v1 contract examples](docs/adr/002-contracts.md).
 These tests exercise message validation and expected behavior independently of the Rust model.

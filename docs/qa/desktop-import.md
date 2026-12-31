@@ -6,7 +6,7 @@ were embedded in an ad-hoc signed local app. No public release or notarization w
 
 ## Reproduce
 
-From `Next/` follow [the build instructions](../../CONTRIBUTING.md). Use a new directory
+From the repository root follow [the build instructions](../../CONTRIBUTING.md). Use a new directory
 for the [interview exercise](../cli.md). Run [the export commands](../export.md). See
 [the desktop guide](../desktop.md) for native development and browser tests.
 

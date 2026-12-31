@@ -1,8 +1,15 @@
 # ImageGrid Next
 
-An experiment in selecting material for different purposes while preserving its original context.
-A line from an interview can belong in the teaser and remain undecided in the film.
-A rejected poster can still be the source of the final palette.
+A local workspace for choosing creative material. Compare alternatives in
+ribbons, place references side by side and keep the source of each choice.
+
+A line from an interview can be a finalist for a teaser and remain undecided
+for the full film. A poster that missed the cut can still supply the final
+palette. Keep both decisions in the same project.
+
+Today you can work with still images, locally generated variations and timed
+transcript excerpts. [Audio and video selection](docs/selection.md) is a
+proposed extension.
 
 The [roadmap](TODO.md) tracks the work. Start with the [acceptance scenarios](docs/scenarios.md)
 and [project boundaries](docs/adr/001-boundaries.md).
@@ -91,7 +98,10 @@ Open the two standalone HTML sketches locally in a browser. They use synthetic m
 - [Visual project](docs/prototypes/ImageGrid-Visual-Project.html) — branch a poster design from a previous choice and inspect the prompt.
 
 These sketches illustrate interactions. Their demo exports are separate from the future project format.
-The existing [Viewer](../Viewer/) remains independent of this experiment.
+The original [ImageGrid by Alex A. Naanou](https://github.com/flynx/ImageGrid)
+introduced the ribbon workflow. The [Classic revision](https://github.com/wotori/ImageGrid/pull/1)
+and the [development history before separation](https://github.com/wotori/ImageGrid/pull/2)
+remain available in the fork.
 
 ## Build the experiment
 
@@ -157,7 +167,7 @@ The film keeps 06 in its original ribbon. This exercise runs entirely in memory.
 
 ## Create a local project
 
-Use a fresh directory name. Run each command separately from `Next/`.
+Use a fresh directory name. Run each command separately from the repository root.
 
 ```sh
 cargo run --locked --offline -- project create ./city-demo city "City"

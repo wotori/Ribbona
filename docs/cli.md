@@ -1,6 +1,6 @@
 # Select an interview from a fresh directory
 
-From the repository root, enter `Next`. Install the [toolchain and compiler](../CONTRIBUTING.md)
+Start in the repository root. Install the [toolchain and compiler](../CONTRIBUTING.md)
 and fetch the locked packages once. This POSIX shell example creates a temporary directory.
 Keep its path to inspect the project. Every invocation below runs in a new process.
 

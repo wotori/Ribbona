@@ -4,8 +4,10 @@
 
 The fork owner requested an experimental branch based on
 [feature/new-year-revision at fork time](https://github.com/wotori/ImageGrid/tree/f2aa367d5fbce4a45a2d6989321c1dfbbbc81004).
-Keep the work in this repository under `Next/` on `feature/imagegrid-next`.
-The [boundary record](adr/001-boundaries.md) captures the resulting layout and baseline.
+The [original development branch](https://github.com/wotori/ImageGrid/commit/ef3b88ae36163f2d8cacf4ccd868ae9080a1427a)
+keeps the first 66 commits under `Next/`. The standalone repository preserves that
+directory's history at its root. The [boundary record](adr/001-boundaries.md)
+explains how to compare behavior against the pinned Classic baseline.
 
 ## D02 · Dependency budget
 

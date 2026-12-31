@@ -69,7 +69,7 @@ provider was tested in this milestone.
 
 ## Reproduce
 
-From `Next` with both locked Cargo workspaces cached, desktop dependencies
+From the repository root with both locked Cargo workspaces cached, desktop dependencies
 installed and Chrome available, run the following. The sandbox runner and
 network denial flag require macOS.
 

@@ -1,5 +1,6 @@
-"""Check the read-only Classic baseline from a clone with the pinned tag."""
+"""Verify local prototypes and the pinned baseline in an explicit Classic checkout."""
 
+import argparse
 import hashlib
 import json
 from pathlib import Path
@@ -9,14 +10,23 @@ HERE = Path(__file__).resolve().parent
 NEXT = HERE.parents[1]
 
 
-def git(*args):
-    return subprocess.check_output(["git", *args], cwd=NEXT.parent, text=True).strip()
-
-
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--classic", type=Path, required=True, help="Classic Git checkout")
+    classic = parser.parse_args().classic.resolve()
+    if not classic.is_dir():
+        parser.error("Choose the directory of a Classic Git checkout")
+
+    def git(*args):
+        return subprocess.check_output(["git", *args], cwd=classic, text=True).strip()
+
     baseline = json.loads((HERE / "baseline.json").read_text(encoding="utf-8"))
     revision = baseline["commit"]
-    if git("rev-parse", baseline["tag"] + "^{}") != revision:
+    try:
+        tag = git("rev-parse", "--verify", "--quiet", "refs/tags/" + baseline["tag"] + "^{}")
+    except subprocess.CalledProcessError:
+        parser.error("Classic checkout must contain the pinned tag " + baseline["tag"])
+    if tag != revision:
         raise SystemExit("Classic tag differs from the pinned revision")
     for path in baseline["inputs"]:
         git("cat-file", "-e", revision + ":" + path)

@@ -2,7 +2,7 @@
 
 **Scope** — F02. The [v1 schema](../../contracts/v1/messages.schema.json) defines the first
 messages shared by clients. Its three commands exercise [S1–S3](../scenarios.md). Run
-`python3 Next/contracts/check.py` from the repository root. This checks examples and a
+`python3 contracts/check.py` from the repository root. This checks examples and a
 small model of receipt ordering. Durable writes, rendering and job execution have their own
 acceptance tests in later milestones.
 
