@@ -168,14 +168,22 @@ export function paint(
 				ctx.font = '12px system-ui'
 				ctx.fillText('Нет файла', x + 6, y + height / 2, width - 10)
 			}
+			const meta = photos.get(a.content.item)
+			if ((meta?.series || meta?.has_children) && width >= 10 && height >= 10) {
+				// Outer hairline stays visible outside the orange edit handles.
+				ctx.lineWidth = 1.5
+				ctx.strokeStyle = '#86ccc8'
+				ctx.strokeRect(x - 5, y - 5, width + 10, height + 10)
+				ctx.fillStyle = '#86ccc8'
+				ctx.fillRect(x - 5, y - 6, Math.min(20, width / 2), 3)
+			}
 			if (width >= 70 && height >= 48) {
-				const meta = photos.get(a.content.item)
 				ctx.fillStyle = meta?.ribbon === 'final' ? '#addfc2' : '#bcbec6'
 				ctx.font = '12px system-ui'
 				ctx.fillText(
 					(meta?.ribbon === 'final' ? '★  ' : '') + (meta?.title ?? ''),
 					x,
-					y + height + 17,
+					y + height + 20,
 					width,
 				)
 			}

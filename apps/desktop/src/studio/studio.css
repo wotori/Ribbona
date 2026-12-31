@@ -264,3 +264,58 @@ dialog.studio[open] {
 		height: 90px;
 	}
 }
+
+.studio .lineage {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+	align-items: center;
+	gap: 15px;
+	padding: 14px 0;
+	margin: 12px 0;
+	border-block: 1px solid var(--line);
+}
+.studio .lineage-side,
+.studio .lineage-current,
+.studio .lineage button {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.studio .lineage-side {
+	overflow: auto;
+}
+.studio .lineage-side.parents {
+	justify-content: safe flex-end;
+}
+.studio .lineage-current {
+	color: #a6dad6;
+	max-width: 25vw;
+}
+.studio .lineage-current::before,
+.studio .lineage-current::after {
+	content: '→';
+	color: var(--muted);
+}
+.studio .lineage-current b,
+.studio .lineage button span {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.studio .lineage button {
+	flex: none;
+	text-align: left;
+	padding: 4px 8px 4px 4px;
+	max-width: 165px;
+}
+.studio .lineage small {
+	display: block;
+	color: var(--muted);
+}
+.studio .lineage .thumb {
+	width: 38px;
+	height: 48px;
+	flex: none;
+	object-fit: contain;
+	font-size: 0;
+}

@@ -60,7 +60,7 @@ export function Filters({
 			>
 				Порядок показа
 			</button>
-			{options.presentation && card && lane && !options.tag && (
+			{options.presentation && card && lane && !options.tag && !options.run && (
 				<>
 					<button
 						disabled={pending || index <= 0}

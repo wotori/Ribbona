@@ -39,10 +39,12 @@ const status: Record<string, string> = {
 type Result = { run: Run; state: State; error?: string }
 export function Studio({
 	view,
+	trace,
 	finish,
 }: {
 	view: View
-	finish: (item?: string, revision?: number) => void
+	trace?: string
+	finish: (item?: string, revision?: number, run?: string) => void
 }) {
 	const { session, selection } = view
 	const dialog = useRef<HTMLDialogElement>(null)
@@ -53,8 +55,8 @@ export function Studio({
 	const [failed, setFailed] = useState(false)
 	const [busy, setBusy] = useState(false)
 	const [showQueue, setShowQueue] = useState(false)
-	const [history, setHistory] = useState(false)
-	const [selected, select] = useState<string | undefined>(view.focus ?? undefined)
+	const [history, setHistory] = useState(!!trace)
+	const [selected, select] = useState<string | undefined>(trace ?? view.focus ?? undefined)
 	const [tiles, setTiles] = useState<Tile[]>([])
 	const [filter, setFilter] = useState('all')
 	const [offset, setOffset] = useState(0)
@@ -172,7 +174,8 @@ export function Studio({
 			setBusy(false)
 		}
 	}
-	const close = (item?: string) => void locked(async () => finish(item, revision.current))
+	const close = (item?: string, run?: string) =>
+		void locked(async () => finish(item, revision.current, run))
 	function publish(restore?: number) {
 		void locked(async () => {
 			const next = await call<State>('publish', { restore, revision: revision.current })
@@ -204,7 +207,9 @@ export function Studio({
 	function branch(source: NodeInfo) {
 		const base = source.run?.snapshot.draft ?? current(state!.book)
 		const next = cloneDraft(base, 'Ветка · ' + source.graph.nodes[0].title)
-		if (!next.pins.includes('refs')) next.refs = [refFor(source.graph.nodes[0], 'основа')]
+		// History asks explicitly before replacing locked inputs on the new draft.
+		next.pins = next.pins.filter((k) => k !== 'refs')
+		next.refs = [refFor(source.graph.nodes[0], 'основа')]
 		addDraft(next)
 		select(source.graph.nodes[0].item)
 	}
@@ -341,12 +346,15 @@ export function Studio({
 					)}
 				</div>
 			)}
-			{history && node && (
+			{history && node && state && (
 				<History
 					session={session}
 					start={node}
+					fromTrace={!!trace}
 					back={() => setHistory(false)}
 					branch={branch}
+					draft={current(state.book)}
+					reveal={close}
 				/>
 			)}
 			<div className="studio-body" hidden={history}>
@@ -430,6 +438,19 @@ export function Studio({
 									Серия {run.label} · B{run.snapshot.brief.id}{' '}
 									{run.historical ? '· архив' : ''}
 								</span>
+								<button
+									disabled={
+										busy || failed || !!plan || !run.slots.some((s) => s.item)
+									}
+									onClick={() => {
+										const pick =
+											run.slots.find((s) => s.item && s.item === selected) ??
+											run.slots.find((s) => s.item)
+										if (pick?.item) close(pick.item, run.id)
+									}}
+								>
+									Серия {run.label} в лентах ↗
+								</button>
 								<button
 									disabled={!state || busy || failed || !!plan}
 									onClick={() =>

@@ -8,6 +8,7 @@ export interface Lane {
 	last: string | null
 }
 export interface Board {
+	series?: string
 	source: [string | null, string | null]
 	position: number | null
 	lanes: Lane[]

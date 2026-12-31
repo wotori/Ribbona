@@ -11,7 +11,7 @@ export interface Note {
 	comment: string
 	reference: string
 }
-export type Options = { tag: string; presentation: boolean }
+export type Options = { tag: string; presentation: boolean; run?: string }
 export const defaults: Options = { tag: '', presentation: false }
 export interface Card {
 	note?: Note

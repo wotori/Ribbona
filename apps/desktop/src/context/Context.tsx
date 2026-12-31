@@ -2,11 +2,13 @@ import { label, type Board } from './navigation'
 
 export function Context({
 	board,
+	title,
 	go,
 	back,
 	pending,
 }: {
 	board: Board
+	title: (id: string) => string | undefined
 	go: (id: string) => void
 	back?: () => void
 	pending: boolean
@@ -20,7 +22,7 @@ export function Context({
 				title="Предыдущая в исходнике  ["
 				onClick={() => before && go(before)}
 			>
-				{before ? '‹ ' + label(before) : 'Начало'}
+				{before ? '‹ ' + (title(before) ?? label(before)) : 'Начало'}
 			</button>
 			<strong>{board.position ?? '—'}</strong>
 			<button
@@ -28,7 +30,7 @@ export function Context({
 				title="Следующая в исходнике  ]"
 				onClick={() => after && go(after)}
 			>
-				{after ? label(after) + ' ›' : 'Конец'}
+				{after ? (title(after) ?? label(after)) + ' ›' : 'Конец'}
 			</button>
 			{back && (
 				<button onClick={back} disabled={pending}>

@@ -2,6 +2,8 @@ export type Point = { x: number; y: number }
 export type Rect = Point & { w: number; h: number }
 export type Camera = Point & { scale: number }
 export type Photo = {
+	series: { id: string; label: string } | null
+	has_children: boolean
 	item: string
 	title: string
 	ribbon: string

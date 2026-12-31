@@ -553,9 +553,13 @@ footer button.icon {
 	text-overflow: ellipsis;
 	padding: 4px 8px;
 }
+.series .card > b,
 .card:hover > b,
 .card:focus-visible > b {
 	display: block;
+}
+.series .card small {
+	display: none;
 }
 .card small {
 	margin-right: 8px;

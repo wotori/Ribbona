@@ -8,8 +8,13 @@ import { limit, sameLayout, type Scene, type Piece, type Photo } from './model'
 import './canvas.css'
 
 const pageSize = 24
-type Props = { view: View; finish: (item?: string, revision?: number) => void }
-export function Canvas({ view, finish }: Props) {
+type Props = {
+	view: View
+	pin?: string
+	finish: (item?: string, revision?: number, run?: string) => void
+	trace: (item: string) => void
+}
+export function Canvas({ view, pin, finish, trace }: Props) {
 	const ref = useRef<HTMLDialogElement>(null)
 	const surface = useRef<HTMLCanvasElement>(null)
 	const board = useRef<Board | null>(null)
@@ -87,27 +92,34 @@ export function Canvas({ view, finish }: Props) {
 			setSaving(false)
 		}
 	}
-	function leave(item?: string) {
+	function leave(item?: string, destination: 'ribbons' | 'history' = 'ribbons', run?: string) {
 		if (writing.current) return
 		if (dirty.current) {
 			ask(true)
 			return
 		}
-		finish(item, rev.current)
+		if (destination === 'history' && item) trace(item)
+		else finish(item, rev.current, run)
 	}
 	useEffect(() => {
 		const el = ref.current!
 		el.showModal()
 		let live = true
-		void call<Scene>('canvas')
+		void call<Scene>('canvas', { item: pin ?? view.focus })
 			.then((scene) => {
 				if (!live) return
 				rev.current = scene.revision
-				setFocused(scene.photos.find((a) => a.item === scene.focus))
+				const photo = scene.photos.find((a) => a.item === scene.focus)
+				setFocused(photo)
 				board.current = new Board(surface.current!, session, scene, setState, (nodes) => {
 					dirty.current = nodes
 					void flush()
 				})
+				if (pin) {
+					if (!photo || photo.item !== pin)
+						setError('Кадр больше не входит в этот отбор.')
+					else board.current.add([photo], 'edge')
+				}
 			})
 			.catch((e) => {
 				if (live) setError(message(e))
@@ -117,7 +129,7 @@ export function Canvas({ view, finish }: Props) {
 			board.current?.dispose()
 			el.close()
 		}
-	}, [session, selection])
+	}, [session, selection, pin, view.focus])
 	useEffect(() => {
 		let live = true
 		setLoading(true)
@@ -177,13 +189,30 @@ export function Canvas({ view, finish }: Props) {
 	const placed = new Set(
 		nodes.flatMap((a) => (a.content.kind === 'photo' ? [a.content.item] : [])),
 	)
+	const linked = nodes.some((n) => {
+		const photo = n.content.kind === 'photo' && board.current?.photos.get(n.content.item)
+		return photo && (photo.series || photo.has_children)
+	})
 	const grouped =
 		active.length > 1 && !!active[0].group && active.every((n) => n.group === active[0].group)
 	const photos = page.slice(0, pageSize)
 	const fresh = photos.filter((p) => !placed.has(p.item))
 	const full = nodes.length >= limit
+	const notice =
+		failed ||
+		error ||
+		(pin && full && !placed.has(pin)
+			? 'Холст заполнен. Снимите одну из работ и добавьте кадр из панели.'
+			: '')
+	const subject =
+		one ??
+		(grouped
+			? active.find((n) => n.content.kind === 'photo' && n.content.item === state?.member)
+			: undefined)
 	const selected =
-		one?.content.kind === 'photo' ? board.current?.photos.get(one.content.item) : undefined
+		subject?.content.kind === 'photo'
+			? board.current?.photos.get(subject.content.item)
+			: undefined
 	return (
 		<dialog
 			aria-modal="true"
@@ -237,9 +266,9 @@ export function Canvas({ view, finish }: Props) {
 					{active.length > 1 ? 'Выровнять выбранное' : 'Выровнять все'}
 				</button>
 			</div>
-			{(failed || error) && (
+			{notice && (
 				<div className="cv-error" role="alert">
-					{failed || error}
+					{notice}
 					{failed && (
 						<>
 							<button onClick={flush}>Повторить запись</button>
@@ -388,13 +417,39 @@ export function Canvas({ view, finish }: Props) {
 					{!!active.length && (
 						<div className="cv-actions">
 							<span>
-								{selected?.title ??
-									(one ? 'Заметка' : 'Выбрано · ' + active.length)}
+								{one
+									? (selected?.title ?? 'Заметка')
+									: 'Выбрано · ' +
+										active.length +
+										(selected ? ' / ' + selected.title : '')}
 							</span>
 							{selected && (
-								<button disabled={saving} onClick={() => leave(selected.item)}>
-									В ленте ↗
-								</button>
+								<>
+									<button disabled={saving} onClick={() => leave(selected.item)}>
+										В ленте ↗
+									</button>
+									{selected.series && (
+										<button
+											className="cv-series"
+											title="Открыть варианты в лентах"
+											disabled={saving}
+											onClick={() =>
+												leave(selected.item, 'ribbons', selected.series?.id)
+											}
+										>
+											Серия {selected.series.label} ↗
+										</button>
+									)}
+									<button
+										disabled={saving}
+										title="Посмотреть связи и начать новую ветку"
+										onClick={() => leave(selected.item, 'history')}
+									>
+										{selected.series || selected.has_children
+											? 'История'
+											: 'Начать ветку'}
+									</button>
+								</>
 							)}
 							{one?.content.kind === 'note' && (
 								<button
@@ -420,7 +475,12 @@ export function Canvas({ view, finish }: Props) {
 					)}
 					<div className="cv-dock">
 						<span>
-							Shift · выделить несколько　/　Пробел · двигать холст　/　F · вписать
+							{linked && (
+								<>
+									<i className="cv-key" /> Связь с серией{'　/　'}
+								</>
+							)}
+							Shift · выбрать　/　Пробел · двигать　/　F · вписать
 						</span>
 						<div className="cv-zoom">
 							<button aria-label="Уменьшить" onClick={() => board.current?.zoom(0.8)}>

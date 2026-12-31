@@ -302,3 +302,14 @@ dialog.ig-canvas[open] {
 		padding: 4px 6px;
 	}
 }
+
+.cv-actions .cv-series {
+	color: #99dad5;
+}
+.cv-key {
+	display: inline-block;
+	border: 1.5px solid #86ccc8;
+	width: 12px;
+	height: 10px;
+	margin-right: 3px;
+}

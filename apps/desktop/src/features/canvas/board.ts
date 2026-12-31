@@ -28,11 +28,20 @@ type Gesture = {
 	camera: Camera
 	pointer: number
 }
-type Update = { nodes: Piece[]; active: Piece[]; canUndo: boolean; canRedo: boolean; zoom: number }
+type Update = {
+	member?: string
+	nodes: Piece[]
+	active: Piece[]
+	canUndo: boolean
+	canRedo: boolean
+	zoom: number
+}
 export class Board {
 	nodes: Piece[]
 	photos = new Map<string, Photo>()
 	ids = new Set<string>()
+	// A group moves as one, but the history belongs to the clicked member.
+	private member?: string
 	private camera: Camera = { x: 0, y: 0, scale: 1 }
 	private previous: Piece[][] = []
 	private next: Piece[][] = []
@@ -96,6 +105,7 @@ export class Board {
 		this.update({
 			nodes: this.nodes,
 			active: this.active(),
+			member: this.member,
 			canUndo: this.previous.length > 0,
 			canRedo: this.next.length > 0,
 			zoom: Math.round(this.camera.scale * 100),
@@ -120,6 +130,7 @@ export class Board {
 		destination.push(this.nodes)
 		this.nodes = nodes
 		this.ids.clear()
+		this.member = undefined
 		this.save(nodes)
 		this.refresh()
 	}
@@ -185,7 +196,7 @@ export class Board {
 		}
 		return { ...a, x, y }
 	}
-	add(photos: Photo[], point?: Point) {
+	add(photos: Photo[], point?: Point | 'edge') {
 		if (this.gesture) return
 		for (const p of photos) this.photos.set(p.item, p)
 		const existing = new Set(this.nodes.map(key))
@@ -200,6 +211,7 @@ export class Board {
 				group: null,
 				content: { kind: 'photo', item: p.item },
 			}))
+		this.member = photos.length === 1 ? photos[0].item : undefined
 		if (!fresh.length) {
 			const entry = this.nodes.find(
 				(n) => n.content.kind === 'photo' && n.content.item === photos[0]?.item,
@@ -212,15 +224,22 @@ export class Board {
 			return
 		}
 		const b = bounds(this.nodes, this.photos)
-		const placed =
-			photos.length === 1
-				? [this.centered(fresh[0], point)]
-				: arrange(fresh, this.photos, {
-						x: b.x,
-						y: b.y + b.h + (this.nodes.length ? 60 : 0),
-					})
+		let placed: Piece[]
+		if (photos.length > 1) {
+			placed = arrange(fresh, this.photos, {
+				x: b.x,
+				y: b.y + b.h + (this.nodes.length ? 60 : 0),
+			})
+		} else if (point === 'edge') {
+			// A pin from the ribbons must not cover the current composition.
+			placed = [
+				{ ...fresh[0], x: coord(this.nodes.length ? b.x + b.w + 36 : 0), y: coord(b.y) },
+			]
+		} else {
+			placed = [this.centered(fresh[0], point)]
+		}
 		this.commit([...this.nodes, ...placed], placed)
-		if (photos.length > 1) this.fit()
+		if (photos.length > 1 || point === 'edge') this.fit()
 	}
 	note(text: string, editing?: Piece) {
 		const n: Piece = editing ?? {
@@ -294,6 +313,7 @@ export class Board {
 						? 'marquee'
 						: 'pan'
 		if (!pan && mode !== 'resize') {
+			this.member = !extend && n?.content.kind === 'photo' ? n.content.item : undefined
 			if (n) {
 				const keys = members(this.nodes, n).map(key)
 				if (extend && selected(n, this.ids)) {

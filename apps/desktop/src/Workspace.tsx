@@ -26,6 +26,8 @@ import {
 	type Edit,
 } from './bridge/client'
 
+type Panel = { kind: 'canvas'; pin?: string } | { kind: 'studio'; trace?: string }
+
 export function Workspace({
 	initial,
 	api,
@@ -36,8 +38,7 @@ export function Workspace({
 	close: () => void
 }) {
 	const [view, setView] = useState(initial)
-	const [panel, show] = useState<'studio' | 'canvas' | null>(null)
-	const Panel = panel === 'canvas' ? Canvas : Studio
+	const [panel, show] = useState<Panel | null>(null)
 	const [message, setMessage] = useState('')
 	const [pending, setPending] = useState(false)
 	const [version, setVersion] = useState(0)
@@ -103,21 +104,53 @@ export function Workspace({
 	const [expanded, setExpanded] = useState(false)
 	const [quiet, setQuiet] = useState(false)
 	const [help, setHelp] = useState(false)
-	const [origin, setOrigin] = useState<string | null>(null)
+	const [origin, setOrigin] = useState<{ item: string; options: Options } | null>(null)
 	const board = view.board ?? localBoard(view)
 	const cards = new Map(view.cards.map((c) => [c.id, c]))
 	const selected = view.focus ? cards.get(view.focus) : undefined
 	const lane = board.lanes.find((l) => l.ribbon === selected?.ribbon)
 	function source(id: string) {
-		if (!origin) setOrigin(view.focus)
+		if (!origin && view.focus)
+			setOrigin({ item: view.focus, options: view.options ?? defaults })
 		void send({ op: 'focus', revision: view.revision, item: id }, view.selection, 0, {
-			...(view.options ?? defaults),
-			tag: '',
+			...defaults,
+			presentation: view.options?.presentation ?? false,
 		})
 	}
 	function back() {
-		if (origin) void focus(origin)
+		if (origin)
+			void send(
+				{ op: 'focus', revision: view.revision, item: origin.item },
+				view.selection,
+				0,
+				origin.options,
+			)
 		setOrigin(null)
+	}
+	function finish(item?: string, revision?: number, run?: string) {
+		show(null)
+		if (item && revision !== undefined) {
+			if (run) setQuiet(false)
+			setOrigin(null)
+			setIsolated(false)
+			void send(
+				{ op: 'reveal', revision, item },
+				view.selection,
+				0,
+				run ? { ...defaults, run } : defaults,
+			)
+		} else void send({ op: 'state' })
+	}
+	function allSeries() {
+		setIsolated(false)
+		void send({ op: 'state' }, view.selection, 0, {
+			...(view.options ?? defaults),
+			run: undefined,
+		})
+	}
+	const canPin = !!view.selection && !view.example && selected && selected.startMs == null
+	function pin() {
+		if (canPin && !pending && !failed) show({ kind: 'canvas', pin: selected.id })
 	}
 	useKeys((event) => {
 		const code = event.code || event.key
@@ -169,9 +202,14 @@ export function Workspace({
 			setIsolated(false)
 			return true
 		}
+		if (code === 'Escape' && (origin || view.options?.run)) {
+			if (origin) back()
+			else allSeries()
+			return true
+		}
 		if (!lane) return false
-		if (code === 'Escape' && origin) {
-			back()
+		if (code === 'KeyB' && canPin) {
+			if (!event.repeat) pin()
 			return true
 		}
 		if (code === 'BracketLeft' || code === 'BracketRight') {
@@ -215,10 +253,16 @@ export function Workspace({
 				<div className="commands">
 					{view.selection && !view.example && (
 						<>
-							<button disabled={pending || !!failed} onClick={() => show('canvas')}>
+							<button
+								disabled={pending || !!failed}
+								onClick={() => show({ kind: 'canvas' })}
+							>
 								Холст
 							</button>
-							<button disabled={pending || !!failed} onClick={() => show('studio')}>
+							<button
+								disabled={pending || !!failed}
+								onClick={() => show({ kind: 'studio' })}
+							>
 								Визуальный проект
 							</button>
 						</>
@@ -353,6 +397,27 @@ export function Workspace({
 						</label>
 					</>
 				)}
+				{!quiet && board.series && (
+					<>
+						<button
+							className="active-filter"
+							title="Показать все серии · Esc"
+							disabled={pending}
+							onClick={allSeries}
+						>
+							Серия {board.series} ·{' '}
+							{board.lanes.reduce((sum, row) => sum + row.total, 0)} ×
+						</button>
+						{selected && (
+							<button
+								disabled={pending || !!failed}
+								onClick={() => show({ kind: 'studio', trace: selected.id })}
+							>
+								История · {selected.title}
+							</button>
+						)}
+					</>
+				)}
 				{!expanded && !quiet && filtered && (
 					<button className="active-filter" onClick={() => setExpanded(true)}>
 						{[
@@ -377,10 +442,14 @@ export function Workspace({
 					item={selected.id}
 				/>
 			)}
-			<div className="board">
+			<div className={board.series ? 'board series' : 'board'}>
 				{view.options?.tag && !selected ? (
 					<p className="empty" role="status">
 						Нет карточек с тегом «{view.options.tag}»
+					</p>
+				) : board.series && !selected ? (
+					<p className="empty" role="status">
+						В этом отборе пока нет кадров серии {board.series}
 					</p>
 				) : view.count ? (
 					<Layout format={format} lanes={lanes} zoom={zoom} quiet={quiet}>
@@ -433,6 +502,7 @@ export function Workspace({
 				{view.selection && selected && (
 					<Context
 						board={board}
+						title={(id) => (view.example ? undefined : cards.get(id)?.title)}
 						go={source}
 						back={origin ? back : undefined}
 						pending={pending}
@@ -451,23 +521,29 @@ export function Workspace({
 								{names[i]}
 							</button>
 						))}
+						{canPin && (
+							<button
+								disabled={pending || !!failed}
+								onClick={pin}
+								title="Добавить или найти на холсте · B"
+								aria-keyshortcuts="B"
+							>
+								На холст ↗
+							</button>
+						)}
 					</div>
 				)}
 			</footer>
 			{help && <KeyGuide close={() => setHelp(false)} />}
-			{panel && (
-				<Panel
+			{panel?.kind === 'canvas' && (
+				<Canvas
 					view={view}
-					finish={(item, revision) => {
-						show(null)
-						if (item && revision !== undefined) {
-							setOrigin(null)
-							setIsolated(false)
-							void send({ op: 'reveal', revision, item }, view.selection, 0, defaults)
-						} else void send({ op: 'state' })
-					}}
+					pin={panel.pin}
+					finish={finish}
+					trace={(item) => show({ kind: 'studio', trace: item })}
 				/>
 			)}
+			{panel?.kind === 'studio' && <Studio view={view} trace={panel.trace} finish={finish} />}
 		</main>
 	)
 }

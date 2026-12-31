@@ -14,7 +14,18 @@ import {
 	type Library,
 } from './model'
 const photos: Library = new Map([
-	['a', { item: 'a', title: 'A', width: 200, height: 300, ribbon: 'final' }],
+	[
+		'a',
+		{
+			item: 'a',
+			title: 'A',
+			series: null,
+			has_children: false,
+			width: 200,
+			height: 300,
+			ribbon: 'final',
+		},
+	],
 ])
 const first: Piece = {
 	content: { kind: 'photo', item: 'a' },

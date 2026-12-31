@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, compare, message, type NodeInfo } from './model'
+import { api, compare, message, type Draft, type NodeInfo } from './model'
 import { Thumbnail } from '../import/Thumbnail'
 function Info({ node, session, zoom }: { node: NodeInfo; session: string; zoom: number }) {
 	const asset = node.graph.nodes[0],
@@ -47,19 +47,27 @@ function Info({ node, session, zoom }: { node: NodeInfo; session: string; zoom: 
 export function History({
 	session,
 	start,
+	fromTrace,
 	back,
 	branch,
+	draft,
+	reveal,
 }: {
 	session: string
 	start: NodeInfo
+	fromTrace: boolean
 	back: () => void
 	branch: (node: NodeInfo) => void
+	draft: Draft
+	reveal: (item: string, run: string) => void
 }) {
 	const [node, setNode] = useState(start)
 	const [zoom, setZoom] = useState(290)
 	const [pending, setPending] = useState(false)
 	const [error, setError] = useState('')
 	const other = node.graph.nodes[0]
+	const locked = (node.run?.snapshot.draft ?? draft).pins.includes('refs')
+	const [replace, allow] = useState(false)
 	const comparing = start.graph.nodes[0].item !== other.item
 	const [peer, setPeer] = useState<NodeInfo>()
 	const left = peer ?? start
@@ -68,6 +76,7 @@ export function History({
 		setNode(start)
 		setPeer(undefined)
 	}, [start])
+	useEffect(() => allow(false), [other.item])
 	async function open(item: string) {
 		setPending(true)
 		setError('')
@@ -82,7 +91,7 @@ export function History({
 	return (
 		<div className="history">
 			<div className="spread">
-				<button onClick={back}>← Вернуться к лентам</button>
+				<button onClick={back}>{fromTrace ? 'К редактору' : '← Вернуться к лентам'}</button>
 				<label>
 					Масштаб сравнения{' '}
 					<input
@@ -96,9 +105,27 @@ export function History({
 				<button disabled={pending} onClick={() => setPeer(node)}>
 					Закрепить для сравнения
 				</button>
+				{node.run && (
+					<button
+						disabled={pending}
+						onClick={() => node.run && reveal(other.item, node.run.id)}
+					>
+						Серия {node.run.label} в лентах ↗
+					</button>
+				)}
+				{locked && (
+					<label>
+						<input
+							type="checkbox"
+							checked={replace}
+							onChange={(e) => allow(e.target.checked)}
+						/>{' '}
+						Заменить закреплённые референсы этим кадром только в новой ветке
+					</label>
+				)}
 				<button
 					className="primary"
-					disabled={pending || !other.available || !other.image}
+					disabled={pending || !other.available || !other.image || (locked && !replace)}
 					onClick={() => branch(node)}
 				>
 					Начать ветку отсюда
@@ -111,23 +138,66 @@ export function History({
 						К выбранной работе
 					</button>
 				)}
-				{node.graph.links.map((link) => {
-					const parent = link.child === other.item
-					const target = parent ? link.parent : link.child
-					const a = node.graph.nodes.find((n) => n.item === target)!
+				{node.graph.more && <small>Показана часть ближайших связей</small>}
+			</div>
+			<div className="lineage" aria-label="Связи кадра">
+				{(['parents', 'current', 'children'] as const).map((side) => {
+					if (side === 'current')
+						return (
+							<div key={side} className="lineage-current">
+								{other.available && other.image && (
+									<Thumbnail
+										key={other.item}
+										item={other.item}
+										session={session}
+									/>
+								)}
+								<b>{other.title}</b>
+							</div>
+						)
+					const parent = side === 'parents'
+					const links = node.graph.links.filter(
+						(link) => (link.child === other.item) === parent,
+					)
 					return (
-						<button
-							disabled={pending}
-							key={link.child + ':' + link.position}
-							onClick={() => open(target)}
-						>
-							{parent ? 'Источник' : 'Потомок'} · {a.title} · {link.role}
-							{!a.available ? ' · нет файла' : ''}
-						</button>
+						<div key={side} className={'lineage-side ' + side}>
+							{!links.length && (
+								<small>{parent ? 'Без источников' : 'Нет продолжений'}</small>
+							)}
+							{links.map((link) => {
+								const target = parent ? link.parent : link.child
+								const a = node.graph.nodes.find((n) => n.item === target)!
+								const role = parent ? 'Источник' : 'Потомок'
+								const label = [
+									role,
+									a.title,
+									link.role,
+									...(!a.available ? ['нет файла'] : []),
+								].join(' · ')
+								return (
+									<button
+										key={link.child + ':' + link.position}
+										title={label}
+										aria-label={label}
+										disabled={pending}
+										onClick={() => open(target)}
+									>
+										{a.available && a.image && (
+											<Thumbnail session={session} item={a.item} />
+										)}
+										<span>
+											{a.title}
+											<small>
+												{link.role}
+												{!a.available ? ' · нет файла' : ''}
+											</small>
+										</span>
+									</button>
+								)
+							})}
+						</div>
 					)
 				})}
-				{!node.graph.links.length && <p>Пока нет связей</p>}
-				{node.graph.more && <small>Показана часть ближайших связей</small>}
 			</div>
 			{changed.length > 0 && <p>Изменились · {changed.join(' · ')}</p>}
 			<div className="side-by-side">
