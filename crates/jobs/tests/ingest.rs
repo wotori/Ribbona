@@ -1,7 +1,7 @@
 mod common;
-use imagegrid_jobs::process;
-use imagegrid_providers::{Call, External, ResultId, mock::*};
-use imagegrid_storage::project::*;
+use ribbona_jobs::process;
+use ribbona_providers::{Call, External, ResultId, mock::*};
+use ribbona_storage::project::*;
 #[test]
 fn ingest_and_lineage_dag() {
     let (tmp, mut p, a) = common::setup();

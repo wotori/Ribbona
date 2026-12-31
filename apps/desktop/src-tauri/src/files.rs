@@ -1,4 +1,4 @@
-use imagegrid_desktop::{media::Preview, session::Workspace};
+use ribbona_desktop::{media::Preview, session::Workspace};
 use serde::Deserialize;
 use tauri::{State, async_runtime::spawn_blocking};
 

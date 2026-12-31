@@ -1,10 +1,10 @@
 //! Development-only subprocess for the offline acceptance runner. Nothing from
 //! this entry point is registered as a command in the shipped application.
-use imagegrid_desktop::{
+use ribbona_desktop::{
     delivery::{Job, Target},
     session::Workspace,
 };
-use imagegrid_storage::export::Format;
+use ribbona_storage::export::Format;
 use serde_json::{Value, json};
 use std::path::Path;
 

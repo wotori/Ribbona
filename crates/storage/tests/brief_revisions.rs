@@ -1,5 +1,5 @@
-use imagegrid_creative::Notebook;
-use imagegrid_storage::project::{Access, Error, Project};
+use ribbona_creative::Notebook;
+use ribbona_storage::project::{Access, Error, Project};
 #[test]
 fn two_editors_reopen_and_restore() {
     let tmp = tempfile::tempdir().unwrap();

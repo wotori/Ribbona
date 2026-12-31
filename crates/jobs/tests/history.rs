@@ -1,7 +1,7 @@
 mod common;
-use imagegrid_jobs::process;
-use imagegrid_providers::mock::MockProvider;
-use imagegrid_storage::project::*;
+use ribbona_jobs::process;
+use ribbona_providers::mock::MockProvider;
+use ribbona_storage::project::*;
 use std::fs;
 
 #[test]

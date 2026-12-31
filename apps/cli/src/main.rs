@@ -8,9 +8,9 @@ mod review;
 
 use std::process::ExitCode;
 
-const HELP: &str = "ImageGrid Next — local selection tools
+const HELP: &str = "Ribbona — local selection tools
 
-Usage: imagegrid-next [--help | --version | demo [ID] | review [actions...] | project ...]
+Usage: ribbona [--help | --version | demo [ID] | review [actions...] | project ...]
 
   demo [ID]        Compare two selections in memory (01–12, default 06)
   review           Try navigation and undo in a temporary interview session
@@ -52,7 +52,7 @@ fn main() -> ExitCode {
         [] => println!("{HELP}"),
         [arg] if arg == "--help" || arg == "-h" => println!("{HELP}"),
         [arg] if arg == "--version" || arg == "-V" => {
-            println!("imagegrid-next {}", env!("CARGO_PKG_VERSION"))
+            println!("ribbona {}", env!("CARGO_PKG_VERSION"))
         }
         [arg, rest @ ..] if arg == "project" => return project::run(rest),
         [arg, actions @ ..] if arg == "review" => return review::run(actions),

@@ -1,5 +1,5 @@
 use crate::session::Session;
-use imagegrid_providers::higgsfield::import::{Catalog, Example};
+use ribbona_providers::higgsfield::import::{Catalog, Example};
 use serde::Deserialize;
 use serde_json::{Value, json};
 #[derive(Deserialize)]

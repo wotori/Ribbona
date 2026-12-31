@@ -1,8 +1,8 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-use imagegrid_desktop::session::{Reply, Request, Workspace};
+use ribbona_desktop::session::{Reply, Request, Workspace};
 use tauri::{Manager, WebviewUrl, WebviewWindowBuilder};
 mod compat;
-use imagegrid_desktop::account::{Account, Action as AccountAction};
+use ribbona_desktop::account::{Account, Action as AccountAction};
 #[tauri::command]
 fn account(
     state: tauri::State<'_, Account>,
@@ -68,7 +68,7 @@ async fn open_project(
             .await
     } else {
         dialog
-            .set_title("Папка проекта ImageGrid")
+            .set_title("Папка проекта Ribbona")
             .pick_folder()
             .await
     };
@@ -76,8 +76,8 @@ async fn open_project(
     let path = dir.path().to_owned();
     tauri::async_runtime::spawn_blocking(move || {
         let path=if let Some(source)=source {
-            let dest=path.join(format!("ImageGrid Restored {}", &uuid::Uuid::new_v4().simple().to_string()[..10]));
-            imagegrid_storage::project::Project::restore_history(&source,&dest).map_err(|_| "Не удалось восстановить историю. Проверьте целостность архива, версию и место на диске.")?;
+            let dest=path.join(format!("Ribbona Restored {}", &uuid::Uuid::new_v4().simple().to_string()[..10]));
+            ribbona_storage::project::Project::restore_history(&source,&dest).map_err(|_| "Не удалось восстановить историю. Проверьте целостность архива, версию и место на диске.")?;
             dest
         }else{path};
         let reply = ws.open(&path, create)?;
@@ -109,7 +109,7 @@ async fn request(state: tauri::State<'_, Workspace>, request: Request) -> Result
 async fn studio(
     state: tauri::State<'_, Workspace>,
     session: String,
-    action: imagegrid_desktop::studio::StudioCommand,
+    action: ribbona_desktop::studio::StudioCommand,
 ) -> Result<serde_json::Value, String> {
     let s = state.get(&session)?;
     tauri::async_runtime::spawn_blocking(move || s.studio(action))
@@ -120,7 +120,7 @@ async fn studio(
 async fn sources(
     state: tauri::State<'_, Workspace>,
     session: String,
-    action: imagegrid_desktop::sources::Action,
+    action: ribbona_desktop::sources::Action,
 ) -> Result<serde_json::Value, String> {
     let s = state.get(&session)?;
     tauri::async_runtime::spawn_blocking(move || s.sources(action))
@@ -131,7 +131,7 @@ fn main() {
     tauri::Builder::default()
         .manage(Workspace::default())
         .manage(Account::default())
-        .manage(imagegrid_desktop::classic::Classic::default())
+        .manage(ribbona_desktop::classic::Classic::default())
         .invoke_handler(tauri::generate_handler![
             account,
             sources,
@@ -158,7 +158,7 @@ fn main() {
         })
         .setup(|app| {
             WebviewWindowBuilder::new(app, "main", WebviewUrl::App("index.html".into()))
-                .title("ImageGrid Next")
+                .title("Ribbona")
                 .inner_size(1180., 790.)
                 .min_inner_size(760., 560.)
                 .on_navigation(|url| {

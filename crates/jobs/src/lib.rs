@@ -4,11 +4,11 @@ pub mod budget;
 pub mod consent;
 pub mod dispatch;
 pub mod recovery;
-use imagegrid_providers::{
+use ribbona_providers::{
     External, GenerationProvider, JobId, ResultId, Status,
     mock::{self, MockProvider},
 };
-use imagegrid_storage::{
+use ribbona_storage::{
     project::{Error, Project},
     queue::Event,
 };

@@ -1,4 +1,4 @@
-# Building Next
+# Building Ribbona
 
 Run the workspace commands from the repository root. The toolchain file pins the Rust compiler, rustfmt
 and Clippy. Use rustup with a native linker on your platform. On macOS use the Xcode command line
@@ -10,7 +10,7 @@ Use the same commands in a terminal or PowerShell, with one command per line.
 
 ```sh
 cargo build --workspace --locked --offline
-cargo build -p imagegrid-core --locked --offline
+cargo build -p ribbona-core --locked --offline
 cargo fmt --all -- --check
 cargo clippy --workspace --all-targets --locked --offline -- -D warnings
 cargo test --workspace --locked --offline
@@ -49,9 +49,9 @@ The crash test launches its own test binary, waits for an explicit barrier, then
 only that child before or after a SQLite commit.
 
 ```sh
-cargo test --locked --offline -p imagegrid-media
-cargo test --locked --offline -p imagegrid-storage
-cargo test --locked --offline -p imagegrid-next --test local_flow
+cargo test --locked --offline -p ribbona-media
+cargo test --locked --offline -p ribbona-storage
+cargo test --locked --offline -p ribbona --test local_flow
 ```
 
 See the [K06–K09 verification record](docs/qa/local-workflow.md) for fault cases,

@@ -1,4 +1,4 @@
-use imagegrid_storage::project::{Access, Project};
+use ribbona_storage::project::{Access, Project};
 use serde::{Deserialize, Serialize};
 use std::io;
 use std::path::{Path, PathBuf};

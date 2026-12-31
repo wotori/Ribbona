@@ -1,10 +1,10 @@
 mod common;
-use imagegrid_jobs::{dispatch::dispatch, recovery::*};
-use imagegrid_providers::{
+use ribbona_jobs::{dispatch::dispatch, recovery::*};
+use ribbona_providers::{
     Call,
     simulation::{Scenario, Simulator},
 };
-use imagegrid_storage::project::{Access, Project};
+use ribbona_storage::project::{Access, Project};
 
 use common::guarded as setup;
 #[test]

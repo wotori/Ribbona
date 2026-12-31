@@ -1,4 +1,4 @@
-use imagegrid_storage::project::*;
+use ribbona_storage::project::*;
 use std::fs;
 use std::io::{self, Read};
 

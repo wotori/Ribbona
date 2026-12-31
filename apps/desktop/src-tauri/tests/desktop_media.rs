@@ -1,5 +1,5 @@
-use imagegrid_desktop::session::Workspace;
-use imagegrid_storage::project::{Access, Project};
+use ribbona_desktop::session::Workspace;
+use ribbona_storage::project::{Access, Project};
 use std::{fs, path::Path};
 
 fn fixture() -> std::path::PathBuf {

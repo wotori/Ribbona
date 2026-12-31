@@ -1,4 +1,4 @@
-# ImageGrid Next roadmap
+# Ribbona roadmap
 
 Each ID is a unit of review. Check it only when its acceptance evidence is available.
 Dependencies describe the order in which work can be accepted. Independent work can run in parallel.

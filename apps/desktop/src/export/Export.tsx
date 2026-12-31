@@ -50,7 +50,7 @@ export function Export({ view, disabled }: { view: View; disabled: boolean }) {
 		}
 	}
 	function check(copy: boolean, history = false) {
-		setName(history ? 'ImageGrid History' : copy ? 'ImageGrid Backup' : 'ImageGrid Final')
+		setName(history ? 'Ribbona History' : copy ? 'Ribbona Backup' : 'Ribbona Final')
 		setMode(history ? 'history' : copy ? 'portable' : 'list')
 		setPresentation(false)
 		setPreview(undefined)

@@ -1,6 +1,6 @@
 //! Offline Playwright fixture. A single disposable project per process.
 //! The production WebView has no stdin bridge or configurable project root.
-use imagegrid_desktop::{
+use ribbona_desktop::{
     delivery::{Job, folder_name},
     session::Workspace,
 };
@@ -11,8 +11,8 @@ fn main() -> Result<(), String> {
     let dir = std::env::args_os().nth(1).ok_or("Missing test directory")?;
     let path = std::path::Path::new(&dir);
     let ws = Workspace::default();
-    let account = imagegrid_desktop::account::Account::default();
-    let reader = imagegrid_desktop::classic::Classic::default();
+    let account = ribbona_desktop::account::Account::default();
+    let reader = ribbona_desktop::classic::Classic::default();
     let mut out = std::io::stdout().lock();
     for input in std::io::stdin().lock().lines() {
         let v: Value = serde_json::from_str(&input.unwrap()).unwrap();
@@ -46,8 +46,8 @@ fn main() -> Result<(), String> {
                 "open_project" if args["restore"] == true => {
                     let parent = path.parent().unwrap();
                     let dest = parent.join("restored");
-                    imagegrid_storage::project::Project::restore_history(
-                        &parent.join("ImageGrid History"),
+                    ribbona_storage::project::Project::restore_history(
+                        &parent.join("Ribbona History"),
                         &dest,
                     )
                     .map_err(|e| format!("{e:?}"))?;

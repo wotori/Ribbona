@@ -1,6 +1,6 @@
 //! Live access is compile-time disabled. Never accept a server URL, OAuth
 //! parameters or credential from JS. Local fixture selection is independent.
-use imagegrid_providers::higgsfield::auth::{Login, Status};
+use ribbona_providers::higgsfield::auth::{Login, Status};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::sync::Mutex;
@@ -37,14 +37,14 @@ impl Account {
 }
 #[cfg(target_os = "macos")]
 pub mod mac {
-    use imagegrid_providers::{
+    use ribbona_providers::{
         Error,
         higgsfield::auth::{Browser, Vault},
     };
     use security_framework::passwords::{
         delete_generic_password, get_generic_password, set_generic_password,
     };
-    const SERVICE: &str = "ImageGrid Next · Higgsfield MCP";
+    const SERVICE: &str = "Ribbona · Higgsfield MCP";
     const NAME: &str = "access";
     pub struct Keychain;
     impl Vault for Keychain {

@@ -1,4 +1,4 @@
-use imagegrid_desktop::classic::Classic;
+use ribbona_desktop::classic::Classic;
 use std::{fs, path::Path};
 
 fn copy(dir: &Path, to: &Path) {
@@ -69,7 +69,7 @@ fn bind_to_snapshot_and_destination_outside_classic() {
 
 #[test]
 fn studio_reveal_respects_collection_membership_and_independent_focus() {
-    use imagegrid_desktop::session::Workspace;
+    use ribbona_desktop::session::Workspace;
     use serde_json::json;
     let tmp = tempfile::tempdir().unwrap();
     let root = Path::new(env!("CARGO_MANIFEST_DIR"))

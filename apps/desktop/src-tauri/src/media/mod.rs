@@ -1,8 +1,8 @@
 //! Input authority stays in the native session. The renderer can only choose
 //! a picker kind, confirm a specific preview token or reference an existing card.
 use crate::session::{CLOSED, Session};
-use imagegrid_media::thumbnail;
-use imagegrid_storage::import::{Batch, Summary};
+use ribbona_media::thumbnail;
+use ribbona_storage::import::{Batch, Summary};
 use serde::Serialize;
 use std::collections::VecDeque;
 use std::path::{Path, PathBuf};

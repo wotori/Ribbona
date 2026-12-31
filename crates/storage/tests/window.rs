@@ -1,4 +1,4 @@
-use imagegrid_storage::project::*;
+use ribbona_storage::project::*;
 use rusqlite::Connection;
 #[test]
 fn hundred_thousand_items_have_a_bounded_wire_window() {

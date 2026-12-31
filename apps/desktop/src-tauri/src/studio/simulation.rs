@@ -1,8 +1,8 @@
 //! One native gate per open project. No transport arguments, URLs, credentials,
 //! receipt values or externally supplied job IDs cross this boundary.
-use imagegrid_jobs::{consent::Gate, dispatch::dispatch, recovery};
-use imagegrid_providers::simulation::{Scenario, Simulator};
-use imagegrid_storage::project::{Error, Project};
+use ribbona_jobs::{consent::Gate, dispatch::dispatch, recovery};
+use ribbona_providers::simulation::{Scenario, Simulator};
+use ribbona_storage::project::{Error, Project};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use std::time::{SystemTime, UNIX_EPOCH};

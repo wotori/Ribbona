@@ -1,7 +1,7 @@
 //! SQLite owns the durable state. The same Rust session used for interactive
 //! review validates edits. Only the touched selection and stack head are loaded.
 use crate::project::{Error, Project, advance, metadata};
-use imagegrid_core::{commands::*, model::*, selection::*};
+use ribbona_core::{commands::*, model::*, selection::*};
 use rusqlite::{Connection, OptionalExtension, Transaction, params};
 use serde::{Serialize, de::DeserializeOwned};
 use std::collections::HashMap;

@@ -243,6 +243,6 @@ impl Reader for Example {
         if unavailable {
             return Err(Error::Unavailable);
         }
-        imagegrid_media::poster::sample(slot).map_err(|_| Error::Invalid)
+        ribbona_media::poster::sample(slot).map_err(|_| Error::Invalid)
     }
 }

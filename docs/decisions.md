@@ -18,13 +18,13 @@ purpose, alternatives and maintenance cost when introducing a runtime dependency
 
 | Decision point | Candidate | Reason to consider it | Status |
 | --- | --- | --- | --- |
-| K05 | SQLite, public domain, via rusqlite 0.44.0, MIT | Local transactions and migrations | Approved for Next |
-| K06 | sha2 0.11.3 and cap-std 4.0.3, both available under MIT | Stream hashes and confine file creation to an open directory | Adopted for Next |
-| K07 | serde 1.0.230 and serde_json 1.0.158, both MIT or Apache-2.0 | Persist typed commands and inverse edits with the schema version | Adopted for Next |
-| K08 | image 0.25.10, MIT or Apache-2.0 | One bounded JPEG/PNG reader for import and future thumbnails | Adopted for Next |
-| K12 | tempfile 3.27.0, rustix 1.1.7 and uuid 1.29.3, all available under MIT | Private staging, exclusive rename on Linux/macOS, fresh instance IDs | Adopted for Next |
-| D01 | Tauri 2.13.1 (MIT or Apache-2.0), @tauri-apps/api 2.13.0, React and React DOM 19.3.1 (MIT) | Native window and replaceable web client | Adopted for Next |
-| D01–D03 | rfd 0.17.2 (MIT) | Native pickers with paths kept in Rust | Adopted for Next |
+| K05 | SQLite, public domain, via rusqlite 0.44.0, MIT | Local transactions and migrations | Approved for Ribbona |
+| K06 | sha2 0.11.3 and cap-std 4.0.3, both available under MIT | Stream hashes and confine file creation to an open directory | Adopted for Ribbona |
+| K07 | serde 1.0.230 and serde_json 1.0.158, both MIT or Apache-2.0 | Persist typed commands and inverse edits with the schema version | Adopted for Ribbona |
+| K08 | image 0.25.10, MIT or Apache-2.0 | One bounded JPEG/PNG reader for import and future thumbnails | Adopted for Ribbona |
+| K12 | tempfile 3.27.0, rustix 1.1.7 and uuid 1.29.3, all available under MIT | Private staging, exclusive rename on Linux/macOS, fresh instance IDs | Adopted for Ribbona |
+| D01 | Tauri 2.13.1 (MIT or Apache-2.0), @tauri-apps/api 2.13.0, React and React DOM 19.3.1 (MIT) | Native window and replaceable web client | Adopted for Ribbona |
+| D01–D03 | rfd 0.17.2 (MIT) | Native pickers with paths kept in Rust | Adopted for Ribbona |
 | H05 | oauth2 5.0.0 without HTTP backends, url 2.5.8, macOS security-framework 3.7.0 (MIT or Apache-2.0) | PKCE and state, URL parsing, Keychain | [Offline protocol only](generation/higgsfield.md). No live transport |
 
 ## D03 · Storage and external access

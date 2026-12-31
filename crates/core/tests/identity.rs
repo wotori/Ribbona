@@ -1,4 +1,4 @@
-use imagegrid_core::model::*;
+use ribbona_core::model::*;
 
 fn item(id: &str, interval: Option<Interval>) -> Item {
     Item {

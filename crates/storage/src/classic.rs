@@ -6,8 +6,8 @@ use crate::{
     export::{Guard, stage},
     project::{Access, Error, Project, advance},
 };
-pub use imagegrid_compat::classic31::{Index, Snapshot};
-use imagegrid_core::selection::Annotation;
+pub use ribbona_compat::classic31::{Index, Snapshot};
+use ribbona_core::selection::Annotation;
 use rusqlite::{OptionalExtension, params};
 use serde_json::{Value, json};
 use std::{collections::BTreeMap as Map, path::Path};

@@ -1,4 +1,4 @@
-use imagegrid_creative::*;
+use ribbona_creative::*;
 #[test]
 fn exact_utf8_and_branch() {
     let s: serde_json::Value =

@@ -1,6 +1,8 @@
 [package]
-name = "imagegrid-jobs"
+name = "ribbona-jobs"
 version.workspace = true
+license.workspace = true
+repository.workspace = true
 edition.workspace = true
 publish.workspace = true
 
@@ -9,10 +11,10 @@ workspace = true
 
 [dependencies]
 serde.workspace = true
-imagegrid-providers = {path="../providers"}
-imagegrid-storage = {path="../storage"}
+ribbona-providers = {path="../providers"}
+ribbona-storage = {path="../storage"}
 
-imagegrid-creative={path="../creative"}
+ribbona-creative={path="../creative"}
 uuid = {version = "=1.29.3",features=["v4"]}
 
 [dev-dependencies]

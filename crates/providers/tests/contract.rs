@@ -1,4 +1,4 @@
-use imagegrid_providers::{mock::*, *};
+use ribbona_providers::{mock::*, *};
 struct Limited;
 impl GenerationProvider for Limited {
     fn catalog(&self) -> Vec<Model> {

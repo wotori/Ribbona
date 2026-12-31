@@ -1,5 +1,5 @@
-use imagegrid_creative::{Notebook, Reference};
-use imagegrid_storage::project::*;
+use ribbona_creative::{Notebook, Reference};
+use ribbona_storage::project::*;
 pub fn setup() -> (tempfile::TempDir, Project, String) {
     let temp = tempfile::tempdir().unwrap();
     let mut p = Project::create(&temp.path().join("city"), "city", "Порт").unwrap();
@@ -52,16 +52,16 @@ pub fn reserve(p: &mut Project, refs: &[&str]) -> String {
 
 #[allow(dead_code)]
 pub fn guarded(
-    scenario: imagegrid_providers::simulation::Scenario,
+    scenario: ribbona_providers::simulation::Scenario,
     count: u8,
 ) -> (
     tempfile::TempDir,
     Project,
-    imagegrid_providers::simulation::Simulator,
+    ribbona_providers::simulation::Simulator,
     String,
 ) {
-    use imagegrid_jobs::consent::Gate;
-    use imagegrid_providers::simulation::Simulator;
+    use ribbona_jobs::consent::Gate;
+    use ribbona_providers::simulation::Simulator;
     let (tmp, mut p, _) = setup();
     let mut st = p.studio().unwrap();
     st.book.drafts[0].params.count = count;

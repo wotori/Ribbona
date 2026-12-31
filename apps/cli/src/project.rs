@@ -1,5 +1,5 @@
 //! Keep project metadata actions distinct from the in-memory review exercise.
-use imagegrid_storage::project::{Access, Error, Metadata, Project};
+use ribbona_storage::project::{Access, Error, Metadata, Project};
 use std::ffi::OsString;
 use std::path::Path;
 use std::process::ExitCode;
@@ -59,7 +59,7 @@ pub fn run(args: &[OsString]) -> ExitCode {
                 Error::Import(issues) => eprintln!("Import failed ({issues:?})."),
                 Error::Missing => eprintln!("Unknown ID."),
                 Error::InvalidProject => {
-                    eprintln!("Expected a valid ImageGrid Next project and nonempty ID.")
+                    eprintln!("Expected a valid Ribbona project and nonempty ID.")
                 }
                 Error::InvalidBackup => {
                     eprintln!("Recovery copy failed verification. Upgrade stopped.")

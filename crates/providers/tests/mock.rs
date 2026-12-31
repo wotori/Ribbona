@@ -1,4 +1,4 @@
-use imagegrid_providers::{mock::*, *};
+use ribbona_providers::{mock::*, *};
 fn request() -> Request {
     Request {
         model: MODEL.into(),

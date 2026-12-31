@@ -4,7 +4,7 @@ use crate::{
     project::{Error, Project, metadata},
     window::{Card, Window},
 };
-use imagegrid_core::selection::Annotation;
+use ribbona_core::selection::Annotation;
 use serde::Serialize;
 use std::collections::{HashMap, HashSet};
 #[derive(Clone, Debug, Default, PartialEq, Eq, serde::Deserialize)]

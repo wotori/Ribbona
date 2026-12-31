@@ -46,7 +46,7 @@ impl MockProvider {
         if !(1..=4).contains(&slot) {
             return Err(Error::Invalid);
         }
-        imagegrid_media::poster::sample(slot).map_err(|_| Error::Unavailable)
+        ribbona_media::poster::sample(slot).map_err(|_| Error::Unavailable)
     }
 }
 impl GenerationProvider for MockProvider {

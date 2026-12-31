@@ -71,10 +71,10 @@ if __name__ == "__main__":
         raise RuntimeError("Enable assertions before running acceptance tests")
     root = Path(sys.argv[1])
     live = inspect(root / "project/project.sqlite3", False)
-    archive = inspect(root / "ImageGrid History/catalog.ig", True)
+    archive = inspect(root / "Ribbona History/catalog.ig", True)
     restored = inspect(root / "restored/project.sqlite3", True)
     assert len({live[0], archive[0], restored[0]}) == 3
     assert live[1:] == archive[1:] == restored[1:]
-    final = root / "ImageGrid Final"
+    final = root / "Ribbona Final"
     assert digest(final / "frame-000021.png") == golden["slotDigests"][0]
     print("S2 matched 3 independent IDs, 21 cards, 10 edges, 9 results and 16 original hashes.")

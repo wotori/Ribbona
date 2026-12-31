@@ -188,7 +188,7 @@ def run(root):
         return {p.relative_to(inputs): digest(p) for p in inputs.rglob("*") if p.is_file()}
 
     before = sources()
-    cli = build(ROOT, "--bin", "imagegrid-next")
+    cli = build(ROOT, "--bin", "ribbona")
     desktop = build(TAURI, "--example", "s1_probe")
     count = 0
     for name, folder in [("interview", "transcript"), ("posters", "posters")]:

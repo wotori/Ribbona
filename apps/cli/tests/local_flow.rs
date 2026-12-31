@@ -1,4 +1,4 @@
-use imagegrid_storage::project::DATABASE;
+use ribbona_storage::project::DATABASE;
 use serde_json::{Value, json};
 use std::{
     fs,
@@ -7,7 +7,7 @@ use std::{
 };
 
 fn cli(cwd: &Path, words: &str) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_imagegrid-next"))
+    Command::new(env!("CARGO_BIN_EXE_ribbona"))
         .current_dir(cwd)
         .args(words.split_whitespace())
         .output()

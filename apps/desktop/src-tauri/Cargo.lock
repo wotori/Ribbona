@@ -1533,102 +1533,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "imagegrid-compat"
-version = "0.1.0"
-dependencies = [
- "cap-std",
- "imagegrid-media",
- "serde",
- "serde_json",
- "sha2 0.11.3",
-]
-
-[[package]]
-name = "imagegrid-core"
-version = "0.1.0"
-dependencies = [
- "serde",
-]
-
-[[package]]
-name = "imagegrid-creative"
-version = "0.1.0"
-dependencies = [
- "imagegrid-providers",
- "serde",
- "serde_json",
- "sha2 0.11.3",
-]
-
-[[package]]
-name = "imagegrid-desktop"
-version = "0.1.0"
-dependencies = [
- "imagegrid-core",
- "imagegrid-creative",
- "imagegrid-jobs",
- "imagegrid-media",
- "imagegrid-providers",
- "imagegrid-storage",
- "rfd",
- "security-framework",
- "serde",
- "serde_json",
- "tauri",
- "tauri-build",
- "tempfile",
- "uuid",
-]
-
-[[package]]
-name = "imagegrid-jobs"
-version = "0.1.0"
-dependencies = [
- "imagegrid-creative",
- "imagegrid-providers",
- "imagegrid-storage",
- "serde",
- "uuid",
-]
-
-[[package]]
-name = "imagegrid-media"
-version = "0.1.0"
-dependencies = [
- "image",
-]
-
-[[package]]
-name = "imagegrid-providers"
-version = "0.1.0"
-dependencies = [
- "imagegrid-media",
- "oauth2",
- "serde",
- "serde_json",
- "url",
-]
-
-[[package]]
-name = "imagegrid-storage"
-version = "0.1.0"
-dependencies = [
- "cap-std",
- "imagegrid-compat",
- "imagegrid-core",
- "imagegrid-creative",
- "imagegrid-media",
- "imagegrid-providers",
- "rusqlite",
- "rustix",
- "serde",
- "serde_json",
- "sha2 0.11.3",
- "tempfile",
- "uuid",
-]
-
-[[package]]
 name = "indexmap"
 version = "2.15.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2683,6 +2587,102 @@ dependencies = [
  "wayland-protocols",
  "web-sys",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "ribbona-compat"
+version = "0.1.0-alpha.1"
+dependencies = [
+ "cap-std",
+ "ribbona-media",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+]
+
+[[package]]
+name = "ribbona-core"
+version = "0.1.0-alpha.1"
+dependencies = [
+ "serde",
+]
+
+[[package]]
+name = "ribbona-creative"
+version = "0.1.0-alpha.1"
+dependencies = [
+ "ribbona-providers",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+]
+
+[[package]]
+name = "ribbona-desktop"
+version = "0.1.0-alpha.1"
+dependencies = [
+ "rfd",
+ "ribbona-core",
+ "ribbona-creative",
+ "ribbona-jobs",
+ "ribbona-media",
+ "ribbona-providers",
+ "ribbona-storage",
+ "security-framework",
+ "serde",
+ "serde_json",
+ "tauri",
+ "tauri-build",
+ "tempfile",
+ "uuid",
+]
+
+[[package]]
+name = "ribbona-jobs"
+version = "0.1.0-alpha.1"
+dependencies = [
+ "ribbona-creative",
+ "ribbona-providers",
+ "ribbona-storage",
+ "serde",
+ "uuid",
+]
+
+[[package]]
+name = "ribbona-media"
+version = "0.1.0-alpha.1"
+dependencies = [
+ "image",
+]
+
+[[package]]
+name = "ribbona-providers"
+version = "0.1.0-alpha.1"
+dependencies = [
+ "oauth2",
+ "ribbona-media",
+ "serde",
+ "serde_json",
+ "url",
+]
+
+[[package]]
+name = "ribbona-storage"
+version = "0.1.0-alpha.1"
+dependencies = [
+ "cap-std",
+ "ribbona-compat",
+ "ribbona-core",
+ "ribbona-creative",
+ "ribbona-media",
+ "ribbona-providers",
+ "rusqlite",
+ "rustix",
+ "serde",
+ "serde_json",
+ "sha2 0.11.3",
+ "tempfile",
+ "uuid",
 ]
 
 [[package]]

@@ -7,8 +7,8 @@ use crate::{
     runs::{Run, insert_run},
     session::check_revision,
 };
-use imagegrid_creative::run::RunSnapshot;
-use imagegrid_providers::simulation::{Offer, Terms};
+use ribbona_creative::run::RunSnapshot;
+use ribbona_providers::simulation::{Offer, Terms};
 use rusqlite::{Connection, params};
 use serde::Serialize;
 
@@ -84,7 +84,7 @@ pub(crate) fn receipt(db: &Connection, run: &Run) -> Result<Accounted, Error> {
             .exists(params![run.id, offer.project])?
         || charges.len() != run.slots.len()
         || charges.iter().zip(&run.slots).any(|(c, s)| {
-            use imagegrid_providers::simulation::{job, result};
+            use ribbona_providers::simulation::{job, result};
             let finished = matches!(s.state.as_str(), "ready" | "downloading");
             let known = finished || matches!(s.state.as_str(), "accepted" | "running" | "declined");
             c.number != s.number
@@ -162,7 +162,7 @@ impl Project {
             while let Some(row) = rows.next()? {
                 let prior: RunSnapshot = decode(row.get(0)?)?;
                 let key = |s: &RunSnapshot| {
-                    imagegrid_providers::higgsfield::generation::params(
+                    ribbona_providers::higgsfield::generation::params(
                         &s.request,
                         &s.attachments.iter().flatten().cloned().collect::<Vec<_>>(),
                         true,

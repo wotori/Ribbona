@@ -1,6 +1,6 @@
 mod common;
-use imagegrid_jobs::consent::Gate;
-use imagegrid_providers::{Call, simulation::Simulator};
+use ribbona_jobs::consent::Gate;
+use ribbona_providers::{Call, simulation::Simulator};
 #[test]
 fn explicit_transfer_is_one_use_and_carries_only_the_selected_png() {
     let (_tmp, p, _) = common::setup();

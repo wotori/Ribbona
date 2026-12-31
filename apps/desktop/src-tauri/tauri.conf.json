@@ -1,7 +1,7 @@
 {
-  "productName": "ImageGrid Next",
-  "version": "0.1.0",
-  "identifier": "dev.imagegrid.next",
+  "productName": "Ribbona",
+  "version": "0.1.0-alpha.1",
+  "identifier": "io.github.wotori.ribbona",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://127.0.0.1:1420",
@@ -15,5 +15,5 @@
       "devCsp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost ws://127.0.0.1:1420; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'"
     }
   },
-  "bundle": {"active":false,"icon":["icons/icon.png"]}
+  "bundle": {"active":false,"icon":["icons/icon.png","icons/icon.icns","icons/icon.ico"]}
 }

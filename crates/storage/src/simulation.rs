@@ -5,7 +5,7 @@ use crate::{
     queue::{active, record},
     session::check_revision,
 };
-use imagegrid_providers::{
+use ribbona_providers::{
     External, JobId,
     simulation::{Terms, job},
 };
@@ -84,8 +84,8 @@ impl Project {
 }
 
 use crate::creative::encode;
-use imagegrid_creative::run::Actual;
-use imagegrid_providers::simulation::{Reply, result};
+use ribbona_creative::run::Actual;
+use ribbona_providers::simulation::{Reply, result};
 
 impl Project {
     pub fn simulated_runs(&self) -> Result<Vec<String>, Error> {

@@ -1,8 +1,8 @@
-use imagegrid_core::{
+use ribbona_core::{
     commands::{Command, Operation},
     model::*,
 };
-use imagegrid_storage::{
+use ribbona_storage::{
     project::{Access, Error, Project},
     window::Window,
 };
@@ -31,7 +31,7 @@ pub struct Request {
     pub selection: Option<String>,
     pub offset: u32,
     #[serde(default)]
-    pub options: imagegrid_storage::board::DisplayOptions,
+    pub options: ribbona_storage::board::DisplayOptions,
     pub action: Action,
 }
 #[derive(Deserialize)]
@@ -71,7 +71,7 @@ pub enum Edit {
     },
     Annotate {
         item: ItemId,
-        value: imagegrid_core::selection::Annotation,
+        value: ribbona_core::selection::Annotation,
     },
     Reposition {
         item: ItemId,
@@ -87,7 +87,7 @@ pub struct Session {
     pub key: String,
     project: Mutex<Project>,
     pub(crate) simulator: Mutex<crate::studio::Control>,
-    index: Mutex<imagegrid_storage::board::Index>,
+    index: Mutex<ribbona_storage::board::Index>,
     closed: AtomicBool,
     pub delivery: crate::delivery::Jobs,
     pub media: crate::media::Media,
@@ -133,7 +133,7 @@ pub fn explain(err: Error) -> String {
         Error::ReadOnly => "Проект доступен только для чтения.",
         Error::CommandConflict => "Номер действия уже использован.",
         Error::Conflict { .. } => "Проект изменился. Обновите отбор.",
-        _ => "Не удалось прочитать или сохранить проект ImageGrid.",
+        _ => "Не удалось прочитать или сохранить проект Ribbona.",
     }
     .into()
 }

@@ -4,7 +4,7 @@ use crate::{
     project::{Error, Project, advance, metadata},
     runs::{Run, load},
 };
-use imagegrid_providers::{External, JobId, ResultId, mock};
+use ribbona_providers::{External, JobId, ResultId, mock};
 use rusqlite::{Connection, params};
 use sha2::{Digest, Sha256};
 

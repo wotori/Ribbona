@@ -9,7 +9,7 @@ fn root() -> PathBuf {
         .join("../../tests/fixtures/classic31/Trip.ImageGrid backup")
 }
 fn run(args: &[&str], ok: bool) -> Value {
-    let out = Command::new(env!("CARGO_BIN_EXE_imagegrid-next"))
+    let out = Command::new(env!("CARGO_BIN_EXE_ribbona"))
         .args(args)
         .output()
         .unwrap();

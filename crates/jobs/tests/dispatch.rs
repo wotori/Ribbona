@@ -1,10 +1,10 @@
 mod common;
-use imagegrid_jobs::{consent::Gate, dispatch::dispatch};
-use imagegrid_providers::{
+use ribbona_jobs::{consent::Gate, dispatch::dispatch};
+use ribbona_providers::{
     Call,
     simulation::{Scenario, Simulator},
 };
-use imagegrid_storage::project::{Access, Project};
+use ribbona_storage::project::{Access, Project};
 
 fn approved(p: &mut Project, s: &mut Simulator) -> String {
     let mut gate = Gate::default();
@@ -65,7 +65,7 @@ fn stop_on_price_drift_and_misbound_identifiers() {
         p.claim_simulation(&id, 1, p.metadata().unwrap().revision, &s.terms, 0)
             .unwrap()
     );
-    p.acknowledge(&id, 1, Some(imagegrid_providers::simulation::job(&id, 2)))
+    p.acknowledge(&id, 1, Some(ribbona_providers::simulation::job(&id, 2)))
         .unwrap();
     assert_eq!(p.run(&id).unwrap().slots[0].state, "unknown");
     assert_eq!(dispatch(&mut p, &mut s, &id).unwrap(), 1);
@@ -85,7 +85,7 @@ fn changes_after_approval_stop_before_claim() {
             0 => s.missing = Some(Call::Status),
             1 => s.terms.scope.workspace.0.push_str("-other"),
             2 => s.disconnected = true,
-            3 => s.terms.scope = imagegrid_providers::mock::scope(),
+            3 => s.terms.scope = ribbona_providers::mock::scope(),
             4 => s.terms.schema.push('2'),
             _ => s.now = 121,
         }

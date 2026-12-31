@@ -1,6 +1,6 @@
 use super::{Card, Content, plan::extension};
-use imagegrid_core::model::Interval;
-use imagegrid_media::decode::{Format, MAX_BYTES, decode};
+use ribbona_core::model::Interval;
+use ribbona_media::decode::{Format, MAX_BYTES, decode};
 use serde::Deserialize;
 use std::{collections::HashSet, fs::File, io::Read, path::Path, sync::Arc};
 

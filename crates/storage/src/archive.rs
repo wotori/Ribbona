@@ -7,7 +7,7 @@ use crate::{
     runs::Run,
 };
 use cap_std::fs::Dir;
-use imagegrid_providers::mock;
+use ribbona_providers::mock;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::{
@@ -88,7 +88,7 @@ fn check_run(p: &Project, run: &Run, owner: &str) -> Result<(), Error> {
     ensure(refs.next()?.is_none())?;
     for (i, s) in run.slots.iter().enumerate() {
         let (id, result) = if snap.valid_guarded() {
-            use imagegrid_providers::simulation::{job, result};
+            use ribbona_providers::simulation::{job, result};
             (job(&run.id, s.number).id.0, result(&run.id, s.number).id.0)
         } else {
             let id = mock::job_id(&run.id, s.number);
@@ -192,7 +192,7 @@ fn report(p: &Project, focus: &str) -> Result<(Vec<u8>, Vec<u8>), Error> {
         "0 кредитов"
     };
     let mut text = format!(
-        "ImageGrid Next · {} · Личная история проекта\nСимуляция · {payment}. Внешних данных нет. Модель и стоимость указаны симулятором. Seed неизвестен.\n",
+        "Ribbona · {} · Личная история проекта\nСимуляция · {payment}. Внешних данных нет. Модель и стоимость указаны симулятором. Seed неизвестен.\n",
         meta.title
     );
     let mut todo = VecDeque::from([focus.to_string()]);
@@ -334,10 +334,17 @@ impl Project {
         let text = hash(TRACE)?;
         ensure(supplied == manifest(&p, focus, objects, db, &index, &text)?)?;
         let (data, trace) = report(&p, focus)?;
-        ensure(
-            index == blobs::hex(&Sha256::digest(data))
-                && text == blobs::hex(&Sha256::digest(trace)),
-        )?;
+        // Old archives sealed the former product name into the report hash.
+        // Recreate only that fixed prefix. All content still comes from the
+        // validated catalog, never from the supplied report.
+        let matches_trace = text == blobs::hex(&Sha256::digest(&trace))
+            || trace.strip_prefix(b"Ribbona ").is_some_and(|body| {
+                let old = Sha256::new()
+                    .chain_update(b"ImageGrid Next ")
+                    .chain_update(body);
+                text == blobs::hex(&old.finalize())
+            });
+        ensure(index == blobs::hex(&Sha256::digest(data)) && matches_trace)?;
         // Copy through the current schema, rechecking object hashes, graph
         // constraints and selection state before the only publish operation.
         if p.metadata()?.schema < SCHEMA {

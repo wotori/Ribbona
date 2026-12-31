@@ -1,4 +1,4 @@
-use imagegrid_desktop::{classic::Classic, session::Workspace};
+use ribbona_desktop::{classic::Classic, session::Workspace};
 use serde::Deserialize;
 use serde_json::{Value, json};
 use tauri::{Manager, State, async_runtime::spawn_blocking};
@@ -22,7 +22,7 @@ pub async fn classic(
     let config = app.path().app_config_dir().ok();
     let choice = match &action {
         Command::Pick => Some("Съёмка Classic или .ImageGrid"),
-        Command::Commit { .. } => Some("Где создать новую папку проекта Next?"),
+        Command::Commit { .. } => Some("Где создать новую папку проекта Ribbona?"),
         _ => None,
     };
     let dir = if let Some(title) = choice {

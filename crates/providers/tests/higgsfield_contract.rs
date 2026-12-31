@@ -1,4 +1,4 @@
-use imagegrid_providers::{higgsfield::generation::*, simulation::*, *};
+use ribbona_providers::{higgsfield::generation::*, simulation::*, *};
 
 #[test]
 fn narrow_replay_rejects_schema_drift_and_unverified_prices() {

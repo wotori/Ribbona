@@ -1,6 +1,6 @@
 use crate::consent::{Gate, frozen, stale};
-use imagegrid_providers::simulation::Simulator;
-use imagegrid_storage::project::{Error, Project};
+use ribbona_providers::simulation::Simulator;
+use ribbona_storage::project::{Error, Project};
 impl Gate {
     /// A second explicit action consumes the exact quote shown to this window.
     pub fn approve(&mut self, p: &mut Project, id: &str, server: &Simulator) -> Result<(), Error> {

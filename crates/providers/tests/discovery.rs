@@ -1,8 +1,8 @@
-use imagegrid_providers::{
+use oauth2::{PkceCodeChallenge, PkceCodeVerifier};
+use ribbona_providers::{
     Call, Error,
     higgsfield::{auth::*, discovery::Tools},
 };
-use oauth2::{PkceCodeChallenge, PkceCodeVerifier};
 use serde_json::{Value, json};
 use std::cell::RefCell;
 use url::Url;

@@ -7,7 +7,7 @@ import { join } from 'node:path'
 
 test('S3 consent, partial results and recovery on disk', async ({ page }, info) => {
 	test.setTimeout(300_000)
-	const cli = build('../..', '--bin', 'imagegrid-next')
+	const cli = build('../..', '--bin', 'ribbona')
 	const bridge = build('src-tauri', '--example', 's2_bridge')
 	const tmp = mkdtempSync(join(process.env.IG_S2_TEST_ROOT || tmpdir(), 'ig-s3-'))
 	const project = join(tmp, 'project')

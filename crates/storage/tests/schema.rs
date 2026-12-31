@@ -1,4 +1,4 @@
-use imagegrid_storage::project::*;
+use ribbona_storage::project::*;
 use rusqlite::Connection;
 use std::fs;
 use std::path::PathBuf;
@@ -295,7 +295,7 @@ fn legacy_notes_and_selection_survive_the_presentation_upgrade() {
     assert_eq!(upgraded.metadata().unwrap().schema, SCHEMA);
     assert!(upgraded.backup_path().unwrap().is_file());
     assert!(upgraded.snapshot("a").is_ok());
-    let note: imagegrid_core::selection::Annotation =
+    let note: ribbona_core::selection::Annotation =
         serde_json::from_str(r#"{"comment":"old","bookmarked":true,"tags":[]}"#).unwrap();
     assert_eq!(note.comment, "old");
     assert_eq!(note.reference, "");

@@ -27,7 +27,7 @@ run the following from Next. The example uses synthetic artwork only.
 ```sh
 node tests/classic/s4.cjs "$CLASSIC_VIEWER" > "$TMPDIR/s4-reference.json"
 cmp "$TMPDIR/s4-reference.json" tests/fixtures/classic31/expected.json
-cargo test --locked --offline -p imagegrid-compat --test reader
+cargo test --locked --offline -p ribbona-compat --test reader
 ```
 
 The script also opens the fixture in the headless Viewer and resolves both
@@ -40,7 +40,7 @@ Use a fresh destination outside the source. Pick a date returned by the first
 command. The example uses the newest fixture revision.
 
 ```sh
-ig=target/debug/imagegrid-next
+ig=target/debug/ribbona
 shoot="tests/fixtures/classic31/Trip.ImageGrid backup"
 "$ig" classic revisions "$shoot"
 "$ig" classic preview "$shoot/.ImageGrid" 20261231080000102

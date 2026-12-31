@@ -1,4 +1,4 @@
-use imagegrid_core::{commands::*, model::*, selection::*};
+use ribbona_core::{commands::*, model::*, selection::*};
 use std::sync::Arc;
 
 fn item(s: &str) -> ItemId {

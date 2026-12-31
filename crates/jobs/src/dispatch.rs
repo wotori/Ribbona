@@ -1,6 +1,6 @@
 use crate::consent::{frozen, stale};
-use imagegrid_providers::{GenerationProvider, Quote, simulation::Simulator};
-use imagegrid_storage::project::{Error, Project};
+use ribbona_providers::{GenerationProvider, Quote, simulation::Simulator};
+use ribbona_storage::project::{Error, Project};
 
 /// Each synthetic request has one slot. Even a partially acknowledged series
 /// cannot shift later IDs into a different slot. An interrupted 'sending'

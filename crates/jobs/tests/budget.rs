@@ -1,7 +1,7 @@
 mod common;
-use imagegrid_jobs::{consent::Gate, dispatch::dispatch};
-use imagegrid_providers::simulation::Simulator;
-use imagegrid_storage::project::*;
+use ribbona_jobs::{consent::Gate, dispatch::dispatch};
+use ribbona_providers::simulation::Simulator;
+use ribbona_storage::project::*;
 fn offer(p: &Project, price: u64) -> (Gate, Simulator, String) {
     let (mut g, mut s) = (Gate::default(), Simulator::default());
     s.terms.per_slot = Some(price);
@@ -87,7 +87,7 @@ fn restored_receipts_are_inert_and_demo_cannot_claim_approved_slots() {
     let (mut gate, s, id) = offer(&p, 30);
     gate.approve(&mut p, &id, &s).unwrap();
     let mut demo = Default::default();
-    assert!(imagegrid_jobs::process(&mut p, &mut demo, &id, 1).is_err());
+    assert!(ribbona_jobs::process(&mut p, &mut demo, &id, 1).is_err());
     assert!(demo.calls.is_empty());
     let archive = tmp.path().join("archive");
     let copy = tmp.path().join("copy");

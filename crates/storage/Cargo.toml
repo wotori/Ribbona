@@ -1,6 +1,8 @@
 [package]
-name = "imagegrid-storage"
+name = "ribbona-storage"
 version.workspace = true
+license.workspace = true
+repository.workspace = true
 edition.workspace = true
 publish.workspace = true
 
@@ -8,11 +10,11 @@ publish.workspace = true
 workspace = true
 
 [dependencies]
-imagegrid-compat = { path = "../compat" }
-imagegrid-media = { path = "../media" }
-imagegrid-creative = { path = "../creative" }
-imagegrid-providers = { path = "../providers" }
-imagegrid-core = { path = "../core", features = ["serde"] }
+ribbona-compat = { path = "../compat" }
+ribbona-media = { path = "../media" }
+ribbona-creative = { path = "../creative" }
+ribbona-providers = { path = "../providers" }
+ribbona-core = { path = "../core", features = ["serde"] }
 serde.workspace = true
 serde_json.workspace = true
 rusqlite = { version = "=0.44.0", default-features = false, features = ["bundled", "backup"] }

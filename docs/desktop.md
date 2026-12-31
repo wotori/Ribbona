@@ -1,4 +1,4 @@
-# ImageGrid Next desktop
+# Ribbona desktop
 
 Run these commands from `apps/desktop` with the pinned Rust toolchain, Node 24
 or 25 and the system WebView and C/C++ developer tools installed. Linux also needs

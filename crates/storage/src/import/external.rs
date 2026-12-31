@@ -2,7 +2,7 @@
 //! precede commit. They are never used as the identity of a remote work.
 use super::*;
 use crate::creative::{decode, encode};
-use imagegrid_providers::{
+use ribbona_providers::{
     Scope,
     higgsfield::import::{Catalog, Details, Reader, Row},
 };
@@ -155,8 +155,7 @@ impl Project {
                         Err(other) => return Err(other),
                     },
                     Err(
-                        imagegrid_providers::Error::Unavailable
-                        | imagegrid_providers::Error::Rejected,
+                        ribbona_providers::Error::Unavailable | ribbona_providers::Error::Rejected,
                     ) => None,
                     Err(_) => return Err(Error::CommandConflict),
                 };

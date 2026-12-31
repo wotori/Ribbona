@@ -11,8 +11,8 @@ if sys.platform != "darwin":
 cases = json.loads((root / "tests/scenarios/S3.json").read_text())
 assert len(cases["independentCases"]) == 8
 groups = {
-    "imagegrid-jobs": ["consent", "budget", "dispatch", "recovery", "reopens", "egress"],
-    "imagegrid-providers": ["higgsfield_contract"],
+    "ribbona-jobs": ["consent", "budget", "dispatch", "recovery", "reopens", "egress"],
+    "ribbona-providers": ["higgsfield_contract"],
 }
 for package, tests in groups.items():
     command = ["cargo", "test", "--offline", "--locked", "--no-run", "--message-format=json", "-p", package]

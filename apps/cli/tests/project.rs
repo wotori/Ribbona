@@ -2,7 +2,7 @@ use std::path::Path;
 use std::process::{Command, Output};
 
 fn cli(verb: &str, root: &Path, args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_imagegrid-next"))
+    Command::new(env!("CARGO_BIN_EXE_ribbona"))
         .args(["project", verb])
         .arg(root)
         .args(args)
@@ -28,7 +28,7 @@ fn separate_processes_observe_metadata_and_fail_closed_on_stale_edits() {
         String::from_utf8_lossy(&changed.stdout).trim(),
         format!(
             "id=\"city\" title=\"Город на плёнке\" revision=1 schema={}",
-            imagegrid_storage::project::SCHEMA
+            ribbona_storage::project::SCHEMA
         )
     );
     let stale = cli("rename", &root, &["0", "discard"]);

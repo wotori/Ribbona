@@ -1,5 +1,5 @@
-use imagegrid_storage::export::{Format, Guard};
-use imagegrid_storage::project::{Access, Error, Project};
+use ribbona_storage::export::{Format, Guard};
+use ribbona_storage::project::{Access, Error, Project};
 use serde_json::Value;
 use std::{ffi::OsString, path::Path};
 

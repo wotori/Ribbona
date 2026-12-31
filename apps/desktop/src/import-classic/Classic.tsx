@@ -85,7 +85,7 @@ export function Classic({ open }: { open: (v: View) => void }) {
 			<button onClick={() => run('pick')}>Импорт Classic…</button>
 			{visible && (
 				<Dialog title="Архив Classic 3.1" close={close}>
-					<p>Оригиналы останутся на месте. Для копии будет создан новый проект Next.</p>
+					<p>Оригиналы останутся на месте. Для копии будет создан новый проект Ribbona.</p>
 					{choice && (
 						<label>
 							Снимок

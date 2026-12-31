@@ -5,12 +5,12 @@ use crate::{
     project::{Error, Project, advance, metadata},
     session::check_revision,
 };
-use imagegrid_creative::{
+use ribbona_creative::{
     Reference,
     run::{Actual, RunSnapshot},
 };
-use imagegrid_media::decode as media;
-use imagegrid_providers::mock;
+use ribbona_media::decode as media;
+use ribbona_providers::mock;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::Serialize;
 use sha2::{Digest, Sha256};

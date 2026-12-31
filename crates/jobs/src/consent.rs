@@ -1,11 +1,11 @@
 //! Data consent and spending approval are different, short-lived native capabilities.
 //! Neither capability is serialized, restored from the project or provided by JS.
-use imagegrid_creative::run::RunSnapshot;
-use imagegrid_providers::{
+use ribbona_creative::run::RunSnapshot;
+use ribbona_providers::{
     GenerationProvider, Request,
     simulation::{Offer, Scenario, Simulator, Terms, scope},
 };
-use imagegrid_storage::project::{Error, Project};
+use ribbona_storage::project::{Error, Project};
 use serde::Serialize;
 use uuid::Uuid;
 
@@ -104,8 +104,8 @@ impl Gate {
     ) -> Result<&Offer, Error> {
         let pending = self.review.take().ok_or_else(stale)?;
         let v = pending.view;
-        if !server.supported(imagegrid_providers::Call::Estimate)
-            || !server.supported(imagegrid_providers::Call::Attach)
+        if !server.supported(ribbona_providers::Call::Estimate)
+            || !server.supported(ribbona_providers::Call::Attach)
             || ticket != v.ticket
             || v.terms != server.terms
             || server.scenario != v.scenario

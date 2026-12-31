@@ -421,7 +421,7 @@ impl Project {
     pub fn photo_bytes(&self, item: &str) -> Result<Vec<u8>, Error> {
         use std::io::Read;
         let expected = self.item_blob(item)?;
-        if expected.bytes > imagegrid_media::decode::MAX_BYTES as u64 {
+        if expected.bytes > ribbona_media::decode::MAX_BYTES as u64 {
             return Err(Error::DamagedBlob);
         }
         let mut data = Vec::new();
@@ -438,7 +438,7 @@ impl Project {
     pub fn relink(&self, item: &str, path: &Path) -> Result<(), Error> {
         self.writable()?;
         let expected = self.item_blob(item)?;
-        if expected.bytes > imagegrid_media::decode::MAX_BYTES as u64 {
+        if expected.bytes > ribbona_media::decode::MAX_BYTES as u64 {
             return Err(Error::DamagedBlob);
         }
         if !path.symlink_metadata()?.is_file() {
@@ -458,12 +458,12 @@ impl Project {
 impl Project {
     fn validated_image(&self, data: &[u8]) -> Result<(Blob, Content, &'static str), Error> {
         use std::io::Write;
-        if data.is_empty() || data.len() > imagegrid_media::decode::MAX_BYTES {
+        if data.is_empty() || data.len() > ribbona_media::decode::MAX_BYTES {
             return Err(Error::DamagedBlob);
         }
-        let suffix = match imagegrid_media::decode::format(data).map_err(|_| Error::DamagedBlob)? {
-            imagegrid_media::decode::Format::Jpeg => ".jpg",
-            imagegrid_media::decode::Format::Png => ".png",
+        let suffix = match ribbona_media::decode::format(data).map_err(|_| Error::DamagedBlob)? {
+            ribbona_media::decode::Format::Jpeg => ".jpg",
+            ribbona_media::decode::Format::Png => ".png",
         };
         let mut temp = tempfile::Builder::new()
             .suffix(suffix)
@@ -483,17 +483,17 @@ impl Project {
         &mut self,
         run: &str,
         n: u8,
-        result: &imagegrid_providers::External<imagegrid_providers::ResultId>,
+        result: &ribbona_providers::External<ribbona_providers::ResultId>,
         data: &[u8],
     ) -> Result<String, Error> {
         use crate::{
             creative::encode,
             queue::{active, record},
         };
-        use imagegrid_providers::mock;
+        use ribbona_providers::mock;
         let valid = |state: &crate::runs::Run| -> Result<Option<String>, Error> {
             if state.snapshot.valid_guarded() {
-                if result != &imagegrid_providers::simulation::result(run, n) {
+                if result != &ribbona_providers::simulation::result(run, n) {
                     return Err(Error::Missing);
                 }
             } else if result.scope != mock::scope() || result.id.0 != mock::job_id(run, n) {
@@ -568,7 +568,7 @@ impl Project {
             }
             info
         } else {
-            imagegrid_creative::run::Actual {
+            ribbona_creative::run::Actual {
                 model: Some(series.snapshot.request.model),
                 credits: Some(0),
                 seed: None,

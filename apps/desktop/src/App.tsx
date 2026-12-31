@@ -42,7 +42,7 @@ export function App({ api = client, native = desktop }: { api?: Client; native?:
 					<svg viewBox="0 0 30 28" fill="currentColor">
 						<path d="M0 1h10v7H0zm13 0h17v7H13zM0 11h20v7H0zm23 0h7v7h-7zM0 21h6v7H0zm9 0h21v7H9z" />
 					</svg>
-					ImageGrid <span>Next</span>
+					Ribbona
 				</div>
 				{view ? (
 					<button onClick={close}>← К проектам</button>
@@ -78,9 +78,7 @@ export function App({ api = client, native = desktop }: { api?: Client; native?:
 						)}
 					</div>
 					{recent && (
-						<button onClick={() => open(undefined, false, true)}>
-							Продолжить · {recent}
-						</button>
+						<button onClick={() => open(undefined, false, true)}>Продолжить · {recent}</button>
 					)}
 					<h2>Примеры</h2>
 					<div className="examples">
@@ -99,9 +97,7 @@ export function App({ api = client, native = desktop }: { api?: Client; native?:
 							</button>
 						))}
 					</div>
-					<p>
-						Примеры открываются без сети. Изменения в них действуют до закрытия проекта.
-					</p>
+					<p>Примеры открываются без сети. Изменения в них действуют до закрытия проекта.</p>
 				</main>
 			)}
 		</>

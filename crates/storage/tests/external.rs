@@ -1,5 +1,5 @@
-use imagegrid_providers::higgsfield::import::{Example, Reader};
-use imagegrid_storage::project::{Access, Error, Project};
+use ribbona_providers::higgsfield::import::{Example, Reader};
+use ribbona_storage::project::{Access, Error, Project};
 
 #[test]
 fn retry_only_missing_across_restart_and_keep_links_on_portable_copy() {

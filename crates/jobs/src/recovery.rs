@@ -1,10 +1,10 @@
 //! Explicit reads only. Never infer a successful submission from an intent.
 use crate::consent::stale;
-use imagegrid_providers::{
+use ribbona_providers::{
     Call,
     simulation::{Simulator, result},
 };
-use imagegrid_storage::{
+use ribbona_storage::{
     project::{Error, Project},
     runs::Run,
 };

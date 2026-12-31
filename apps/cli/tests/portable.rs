@@ -1,7 +1,7 @@
 use serde_json::{Value, json};
 use std::{fs, path::Path, process::Command};
 fn run(dir: &Path, cmd: &str, success: bool) -> Value {
-    let out = Command::new(env!("CARGO_BIN_EXE_imagegrid-next"))
+    let out = Command::new(env!("CARGO_BIN_EXE_ribbona"))
         .current_dir(dir)
         .arg("--json")
         .args(cmd.split_whitespace())
@@ -158,7 +158,7 @@ fn same_name_images_are_distinct_and_metadata_is_opt_in() {
 
 #[test]
 fn export_preview_pins_revision_and_cancellation_removes_staged_photos() {
-    use imagegrid_storage::{
+    use ribbona_storage::{
         export::{Format, Guard, Step},
         project::{Access, Error, Project},
     };

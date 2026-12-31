@@ -1,4 +1,4 @@
-use imagegrid_storage::{
+use ribbona_storage::{
     classic::{Index, preview},
     project::{Access, Error, Project},
 };

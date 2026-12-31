@@ -1,5 +1,5 @@
-use imagegrid_creative::Reference;
-use imagegrid_storage::project::*;
+use ribbona_creative::Reference;
+use ribbona_storage::project::*;
 fn reference(p: &Project, id: &str) -> Reference {
     let asset = p.asset(id).unwrap();
     Reference {

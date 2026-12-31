@@ -1,4 +1,4 @@
-# ImageGrid Next
+# Ribbona
 
 A local workspace for choosing creative material. Compare alternatives in
 ribbons, place references side by side and keep the source of each choice.

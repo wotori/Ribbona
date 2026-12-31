@@ -1,7 +1,7 @@
 //! A fixed, in-memory S1 walkthrough. tests/check_demo.py compares the public
 //! command with the JSON scenarios without adding a production JSON dependency.
 
-use imagegrid_core::{
+use ribbona_core::{
     model::*,
     navigation::{Navigator, Step},
     selection::*,

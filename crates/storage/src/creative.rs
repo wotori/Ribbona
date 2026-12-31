@@ -2,7 +2,7 @@ use crate::{
     project::{Error, Project, advance, metadata},
     session::check_revision,
 };
-use imagegrid_creative::*;
+use ribbona_creative::*;
 use rusqlite::{Connection, OptionalExtension, params};
 use serde::{Serialize, de::DeserializeOwned};
 

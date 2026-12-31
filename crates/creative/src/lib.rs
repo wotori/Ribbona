@@ -1,5 +1,5 @@
 //! Pure versioning and composition rules. No project I/O or account state.
-use imagegrid_providers::{Parameters, Request, mock::MODEL};
+use ribbona_providers::{Parameters, Request, mock::MODEL};
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 

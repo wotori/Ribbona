@@ -9,8 +9,8 @@ const DARK: &[u8] = &[
     0, 0, 144, 119, 83, 222, 0, 0, 0, 12, 73, 68, 65, 84, 120, 156, 99, 16, 225, 18, 1, 0, 0, 104,
     0, 51, 160, 148, 15, 167, 0, 0, 0, 0, 73, 69, 78, 68, 174, 66, 96, 130,
 ];
-use imagegrid_core::{commands::*, model::*};
-use imagegrid_storage::{import::Plan, project::*};
+use ribbona_core::{commands::*, model::*};
+use ribbona_storage::{import::Plan, project::*};
 use std::{fs, io::Read, path::PathBuf};
 const DEMO: &str = include_str!("../../../tests/fixtures/transcript/demo.json");
 

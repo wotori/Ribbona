@@ -1,4 +1,4 @@
-use imagegrid_compat::classic31::Index;
+use ribbona_compat::classic31::Index;
 use serde_json::{Value, json};
 use std::{
     fs,

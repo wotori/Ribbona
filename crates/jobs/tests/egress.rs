@@ -1,6 +1,6 @@
 mod common;
-use imagegrid_jobs::{consent::Gate, dispatch::dispatch, recovery::poll};
-use imagegrid_providers::{Call, higgsfield::generation::params, simulation::Simulator};
+use ribbona_jobs::{consent::Gate, dispatch::dispatch, recovery::poll};
+use ribbona_providers::{Call, higgsfield::generation::params, simulation::Simulator};
 use std::fs;
 
 fn contains(data: &[u8], marker: &[u8]) -> bool {

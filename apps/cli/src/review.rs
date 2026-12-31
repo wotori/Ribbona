@@ -1,6 +1,6 @@
 //! An editable S1 walkthrough, with the same actions for a console and a script.
 use crate::demo;
-use imagegrid_core::{
+use ribbona_core::{
     commands::{Command, Operation, Session},
     model::{CommandId, ItemId, SelectionId},
     navigation::{Navigator, Step},

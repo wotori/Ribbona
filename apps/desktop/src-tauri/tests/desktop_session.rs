@@ -1,5 +1,5 @@
-use imagegrid_desktop::session::*;
-use imagegrid_storage::project::Project;
+use ribbona_desktop::session::*;
+use ribbona_storage::project::Project;
 use serde_json::{Value, json};
 use std::path::Path;
 
@@ -172,8 +172,8 @@ fn filtered_board_preserves_focus_order_and_source_neighbors() {
 
 #[test]
 fn export_jobs_are_session_scoped_and_never_accept_paths() {
-    use imagegrid_desktop::delivery::{Job, Target, folder_name};
-    use imagegrid_storage::export::Format;
+    use ribbona_desktop::delivery::{Job, Target, folder_name};
+    use ribbona_storage::export::Format;
     assert!(folder_name("Серия 12"));
     for name in [
         "",
@@ -238,7 +238,7 @@ fn export_jobs_are_session_scoped_and_never_accept_paths() {
 
 #[test]
 fn studio_queries_and_writes_never_follow_the_active_session() {
-    use imagegrid_desktop::studio::StudioCommand;
+    use ribbona_desktop::studio::StudioCommand;
     let tmp = tempfile::tempdir().unwrap();
     let first = tmp.path().join("first");
     let second = tmp.path().join("second");

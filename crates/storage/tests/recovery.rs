@@ -1,5 +1,5 @@
-use imagegrid_core::{commands::*, model::*, selection::Annotation};
-use imagegrid_storage::project::*;
+use ribbona_core::{commands::*, model::*, selection::Annotation};
+use ribbona_storage::project::*;
 use rusqlite::Connection;
 use std::path::Path;
 

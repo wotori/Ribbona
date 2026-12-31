@@ -1,8 +1,8 @@
-use imagegrid_desktop::{
+use ribbona_desktop::{
     delivery::{Job, Target, folder_name},
     session::Workspace,
 };
-use imagegrid_storage::export::Preview;
+use ribbona_storage::export::Preview;
 use tauri::{State, async_runtime::spawn_blocking};
 
 #[tauri::command]

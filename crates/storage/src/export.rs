@@ -5,8 +5,8 @@ use crate::{
     project::{Access, DATABASE, Error, Project, SCHEMA, metadata},
     session,
 };
-use imagegrid_core::model::RibbonId;
-use imagegrid_media::decode;
+use ribbona_core::model::RibbonId;
+use ribbona_media::decode;
 use rusqlite::{Connection, params_from_iter, types::Value as Field};
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};

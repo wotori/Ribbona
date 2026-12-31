@@ -15,7 +15,7 @@ From the Next workspace with the [desktop prerequisites](../desktop.md)
 and dependency caches in place, run the following commands.
 
 ```sh
-cargo test --locked --offline -p imagegrid-storage --test canvas
+cargo test --locked --offline -p ribbona-storage --test canvas
 cd apps/desktop
 npm run build
 npm test

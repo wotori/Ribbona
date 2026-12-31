@@ -1,5 +1,5 @@
 use crate::{BriefRevision, Draft};
-use imagegrid_providers::{GenerationProvider, Request, Scope, mock::MockProvider};
+use ribbona_providers::{GenerationProvider, Request, Scope, mock::MockProvider};
 use serde::{Deserialize, Serialize};
 use sha2::{Digest, Sha256};
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -26,11 +26,11 @@ impl RunSnapshot {
     }
     pub fn valid_guarded(&self) -> bool {
         self.schema == 2
-            && self.scope == imagegrid_providers::simulation::scope()
+            && self.scope == ribbona_providers::simulation::scope()
             && self.valid_content()
     }
     pub fn valid_demo(&self) -> bool {
-        self.schema == 1 && self.scope == imagegrid_providers::mock::scope() && self.valid_content()
+        self.schema == 1 && self.scope == ribbona_providers::mock::scope() && self.valid_content()
     }
     fn valid_content(&self) -> bool {
         self.draft.brief == Some(self.brief.id)
@@ -39,7 +39,7 @@ impl RunSnapshot {
             && self.draft.refs.len() <= 2
             && self.draft.refs.iter().zip(&self.attachments).all(|(r, h)| {
                 r.attach == h.is_some()
-                    && imagegrid_providers::mock::model().roles.contains(&r.role)
+                    && ribbona_providers::mock::model().roles.contains(&r.role)
                     && h.iter().chain(std::iter::once(&r.version)).all(|v| {
                         v.len() == 64
                             && v.bytes()

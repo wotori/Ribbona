@@ -1,4 +1,4 @@
-use imagegrid_providers::higgsfield::import::{Catalog, Example};
+use ribbona_providers::higgsfield::import::{Catalog, Example};
 #[test]
 fn paginate_group_keep_both_placements_and_preserve_missing_prompt() {
     let mut r = Example::open().unwrap();

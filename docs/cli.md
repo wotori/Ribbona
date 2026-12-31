@@ -7,7 +7,7 @@ Keep its path to inspect the project. Every invocation below runs in a new proce
 ```sh
 cargo fetch --locked
 cargo build --locked --offline
-ig="$PWD/target/debug/imagegrid-next"
+ig="$PWD/target/debug/ribbona"
 sample="$PWD/tests/fixtures/transcript/demo.json"
 work=$(mktemp -d)
 cd "$work"
@@ -63,7 +63,7 @@ and the same retry prefix as move.
 
 ## Command reference
 
-Use `imagegrid-next --help` for syntax. Persistent commands print one JSON value on stdout.
+Use `ribbona --help` for syntax. Persistent commands print one JSON value on stdout.
 Use `--json project ...` for structured metadata results. Plain `project`, `demo` and
 `review` retain their human-readable output. The last two use a separate in-memory example.
 

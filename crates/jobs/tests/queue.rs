@@ -1,7 +1,7 @@
 mod common;
-use imagegrid_jobs::process;
-use imagegrid_providers::mock::MockProvider;
-use imagegrid_storage::{project::*, queue::Event};
+use ribbona_jobs::process;
+use ribbona_providers::mock::MockProvider;
+use ribbona_storage::{project::*, queue::Event};
 #[test]
 fn one_claim_and_no_revival() {
     let (temp, mut p, id) = common::setup();

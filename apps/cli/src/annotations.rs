@@ -1,5 +1,5 @@
-use imagegrid_core::{commands::Operation, model::ItemId, selection::Selection};
-use imagegrid_storage::project::Error;
+use ribbona_core::{commands::Operation, model::ItemId, selection::Selection};
+use ribbona_storage::project::Error;
 use serde_json::{Value, json};
 
 pub fn annotate(item: ItemId, raw: &str) -> Result<Operation, Error> {

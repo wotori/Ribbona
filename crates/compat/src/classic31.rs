@@ -1,7 +1,7 @@
 //! Literal, read-only Classic index. A section replaces its base and applies
 //! only later shallow patches. The same cutoff follows lazy collections.
 use cap_std::fs::Dir;
-use imagegrid_media::decode;
+use ribbona_media::decode;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use sha2::{Digest, Sha256};

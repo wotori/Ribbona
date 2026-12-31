@@ -1,4 +1,4 @@
-use imagegrid_storage::{
+use ribbona_storage::{
     canvas::{Content, Node},
     project::*,
 };
@@ -139,4 +139,48 @@ fn transcript_items_are_never_loaded_as_photos() {
     };
     assert!(p.canvas_shelf("main", "all", 0).unwrap().is_empty());
     assert!(p.save_canvas("main", 2, &[node]).is_err());
+}
+
+#[test]
+fn legacy_report_accepts_only_the_exact_old_header_and_catalog_body() {
+    use sha2::{Digest, Sha256};
+    let (tmp, mut p, nodes) = setup();
+    let scene = p.canvas("main").unwrap();
+    p.save_canvas("main", scene.revision, &nodes).unwrap();
+    let archive = tmp.path().join("archive");
+    p.history_checked(&archive, &scene.focus.unwrap(), &Default::default())
+        .unwrap();
+    let path = archive.join("history.txt");
+    let report = std::fs::read_to_string(&path).unwrap();
+    let body = report.strip_prefix("Ribbona ").unwrap();
+    let manifest = archive.join("manifest.json");
+    let mut m: serde_json::Value =
+        serde_json::from_slice(&std::fs::read(&manifest).unwrap()).unwrap();
+    for (name, changed) in [("old", false), ("tampered", true)] {
+        let text = format!("ImageGrid Next {body}{}", if changed { "!" } else { "" });
+        std::fs::write(&path, &text).unwrap();
+        m["reports"]["history.txt"] = serde_json::json!(
+            Sha256::digest(text.as_bytes())
+                .iter()
+                .map(|b| format!("{b:02x}"))
+                .collect::<String>()
+        );
+        std::fs::write(&manifest, serde_json::to_vec(&m).unwrap()).unwrap();
+        let dest = tmp.path().join(name);
+        let result = Project::restore_history(&archive, &dest);
+        if changed {
+            assert!(result.is_err());
+            assert!(!dest.exists());
+        } else {
+            result.unwrap();
+            assert_eq!(
+                Project::open(&dest, Access::ReadOnly)
+                    .unwrap()
+                    .canvas("main")
+                    .unwrap()
+                    .nodes,
+                nodes
+            );
+        }
+    }
 }

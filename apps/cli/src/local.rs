@@ -1,11 +1,11 @@
 //! JSON commands for persistent projects. Neither the CLI nor a future window
 //! should maintain its own history, placement rules or source order.
-use imagegrid_core::{
+use ribbona_core::{
     commands::{Command, Operation},
     model::{CommandId, ItemId, ProjectId, RibbonId, SelectionId},
     navigation::{Navigator, Step},
 };
-use imagegrid_storage::project::{Access, Error, Project};
+use ribbona_storage::project::{Access, Error, Project};
 use serde_json::{Value, json};
 use std::{
     ffi::OsString,
@@ -15,7 +15,7 @@ use std::{
 };
 
 fn usage() -> Error {
-    Error::InvalidInput("Invalid arguments. Try imagegrid-next --help.".into())
+    Error::InvalidInput("Invalid arguments. Try ribbona --help.".into())
 }
 fn text(s: &OsString) -> Result<&str, Error> {
     s.to_str()

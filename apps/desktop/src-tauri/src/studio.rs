@@ -1,8 +1,8 @@
 //! Typed, session-scoped visual project operations. All launches are local.
 mod simulation;
 use crate::session::Session;
-use imagegrid_creative::Notebook;
-use imagegrid_providers::mock::{MockProvider, model};
+use ribbona_creative::Notebook;
+use ribbona_providers::mock::{MockProvider, model};
 use serde::Deserialize;
 use serde_json::{Value, json};
 pub(crate) use simulation::Control;
@@ -21,7 +21,7 @@ pub enum StudioCommand {
     SaveCanvas {
         selection: String,
         revision: u64,
-        nodes: Vec<imagegrid_storage::canvas::Node>,
+        nodes: Vec<ribbona_storage::canvas::Node>,
     },
     Simulation {
         action: simulation::Action,
@@ -64,7 +64,7 @@ pub enum StudioCommand {
 impl Session {
     pub fn studio(&self, cmd: StudioCommand) -> Result<Value, String> {
         use StudioCommand::*;
-        use imagegrid_storage::{project::Error, runs::label};
+        use ribbona_storage::{project::Error, runs::label};
         self.with_project(|p| {
             let reply = match cmd {
                 Simulation { action } => self
@@ -130,7 +130,7 @@ impl Session {
                 Run { id } => json!(p.run(&id)?),
                 Process { id, number } => {
                     let mut provider = MockProvider::default();
-                    let outcome = imagegrid_jobs::process(p, &mut provider, &id, number);
+                    let outcome = ribbona_jobs::process(p, &mut provider, &id, number);
                     let error = outcome.err().map(crate::session::explain);
                     // Never pair a newer revision with an older editable draft.
                     json!({"state":p.studio()?,"run":p.run(&id)?,"error":error})

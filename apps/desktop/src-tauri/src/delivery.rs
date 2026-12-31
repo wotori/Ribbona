@@ -1,7 +1,7 @@
 //! One cancellable delivery per session. A folder picker supplies the parent.
 //! The renderer can only name a new child, never supply a destination path.
 use crate::session::Session;
-use imagegrid_storage::export::{Format, Guard, Preview, Step};
+use ribbona_storage::export::{Format, Guard, Preview, Step};
 use serde::Deserialize;
 use std::{
     path::Path,

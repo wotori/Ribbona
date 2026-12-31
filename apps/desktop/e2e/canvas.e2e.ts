@@ -10,7 +10,7 @@ test('Canvas keeps a selection intact through edits, close and native restart', 
 	page,
 }, info) => {
 	test.setTimeout(300_000)
-	const cli = build('../..', '--bin', 'imagegrid-next')
+	const cli = build('../..', '--bin', 'ribbona')
 	const bridge = build('src-tauri', '--example', 's2_bridge')
 	const tmp = mkdtempSync(join(process.env.IG_S2_TEST_ROOT || tmpdir(), 'ig-canvas-'))
 	const project = join(tmp, 'project')
@@ -211,7 +211,7 @@ test('Canvas keeps a selection intact through edits, close and native restart', 
 
 test('Canvas pans 512 warm pictures without per-frame requests', async ({ page }) => {
 	test.setTimeout(300_000)
-	const cli = build('../..', '--bin', 'imagegrid-next')
+	const cli = build('../..', '--bin', 'ribbona')
 	const bridge = build('src-tauri', '--example', 's2_bridge')
 	const tmp = mkdtempSync(join(tmpdir(), 'ig-pan-'))
 	const project = join(tmp, 'project')

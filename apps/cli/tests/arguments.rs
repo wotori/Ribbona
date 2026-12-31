@@ -1,7 +1,7 @@
 use std::process::{Command, Output};
 
 fn cli(args: &[&str]) -> Output {
-    Command::new(env!("CARGO_BIN_EXE_imagegrid-next"))
+    Command::new(env!("CARGO_BIN_EXE_ribbona"))
         .args(args)
         .output()
         .unwrap()
@@ -12,7 +12,7 @@ fn help_is_the_default_and_version_matches_the_package() {
     let help = cli(&["--help"]);
     assert!(help.status.success());
     assert!(help.stderr.is_empty());
-    assert!(String::from_utf8_lossy(&help.stdout).contains("Usage: imagegrid-next"));
+    assert!(String::from_utf8_lossy(&help.stdout).contains("Usage: ribbona"));
     assert_eq!(cli(&[]).stdout, help.stdout);
     assert_eq!(cli(&["-h"]).stdout, help.stdout);
 
@@ -20,7 +20,7 @@ fn help_is_the_default_and_version_matches_the_package() {
     assert!(version.status.success());
     assert_eq!(
         std::str::from_utf8(&version.stdout).unwrap().trim(),
-        format!("imagegrid-next {}", env!("CARGO_PKG_VERSION"))
+        format!("ribbona {}", env!("CARGO_PKG_VERSION"))
     );
     assert_eq!(cli(&["-V"]).stdout, version.stdout);
 }
