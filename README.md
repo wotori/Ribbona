@@ -4,7 +4,7 @@
 workspace for comparing images and timed transcript excerpts. Keep separate
 shortlists for different uses of the same material.
 
-[Download the alpha](https://github.com/wotori/Ribbona/releases) · [Quick start](docs/quick-start.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/wotori/Ribbona/discussions)
+[Download 0.1.0-alpha.1](https://github.com/wotori/Ribbona/releases/tag/v0.1.0-alpha.1) · [Quick start](docs/quick-start.md) · [Roadmap](ROADMAP.md) · [Contribute](CONTRIBUTING.md) · [Discussions](https://github.com/wotori/Ribbona/discussions)
 
 ![The same set of twelve posters can be ranked separately for print and screen](docs/qa/ribbons.png)
 

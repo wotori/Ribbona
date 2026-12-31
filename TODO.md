@@ -87,9 +87,13 @@ remains blocked. The application cannot access a real account.
 | Exercise restart, conflict recovery and warm pan | [Canvas walkthrough and limits](docs/qa/Canvas.md) |
 
 Follow-up testing covers large original files, memory pressure and physical
-trackpads on all three platforms. M5 remains the distribution gate.
+trackpads on all three platforms. M5 remains the stable release gate.
 
 ### M5 · Reliability and distribution (0/6)
+
+[Alpha 1 verification](docs/qa/alpha-1.md) records the first three packages,
+CLI checks, archive recovery and canvas timings. R04 stays open for clean
+machine checks and native desktop testing. R02 needs a larger data set.
 
 - [ ] R01 Run S5 migration, disk failure and recovery tests · after Q02, K11
 - [ ] R02 Measure S6 navigation and memory on 100,000 items · after Q02

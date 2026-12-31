@@ -11,12 +11,17 @@ Linux or `Get-FileHash -Algorithm SHA256` on Windows.
 | Windows x64 | Ribbona.exe | `.\ribbona-cli.exe` | Microsoft Edge WebView2 Runtime |
 | Linux x64 | `./ribbona-desktop` | `./ribbona` | Ubuntu 24.04 or compatible system with GTK 3 and WebKitGTK 4.1 |
 
+The Windows CLI, `ribbona-cli.exe`, uses `VCRUNTIME140.dll`.
+If it is missing, install the x64 [Microsoft Visual C++ Redistributable](https://learn.microsoft.com/en-us/cpp/windows/latest-supported-vc-redist?view=msvc-170).
+
 The preview uses the system WebView. Linux downloads are portable application
 files for the listed runtime environment. Run `ldd ./ribbona-desktop` on a
 trusted build to check missing system libraries. The macOS application has
 an ad hoc signature and no notarization. Windows builds lack publisher
 signing. Your operating system may block an unsigned preview. You can also
 [build from source](../CONTRIBUTING.md).
+
+See the [first alpha test results and outstanding checks](https://github.com/wotori/Ribbona/blob/main/docs/qa/alpha-1.md).
 
 ## First session
 
